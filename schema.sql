@@ -37,21 +37,26 @@ CREATE TABLE IF NOT EXISTS message (
     sender TEXT NOT NULL CHECK (sender IN ('customer', 'agent')),
     text TEXT NOT NULL,
     turn_number INTEGER NOT NULL,
+    intended_emotion TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (session_id) REFERENCES session(id) ON DELETE CASCADE,
     UNIQUE (session_id, turn_number, sender)
 );
 
--- 4. Turn Analysis table (1:1 with customer message)
+-- 4. Turn Analysis table (one validated analysis per customer message)
 CREATE TABLE IF NOT EXISTS turn_analysis (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL,
     message_id INTEGER NOT NULL UNIQUE,
     intent TEXT NOT NULL,
     emotion TEXT NOT NULL,
-    frustration_level REAL NOT NULL CHECK (frustration_level >= 0 AND frustration_level <= 10),
+    frustration_level INTEGER NOT NULL CHECK (frustration_level >= 0 AND frustration_level <= 10),
     satisfaction_trend TEXT NOT NULL CHECK (satisfaction_trend IN ('improving', 'stable', 'declining')),
-    confidence REAL DEFAULT 1.0,
+    confidence REAL NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
+    reasoning TEXT NOT NULL,
+    retrieval_query TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (session_id) REFERENCES session(id) ON DELETE CASCADE,
     FOREIGN KEY (message_id) REFERENCES message(id) ON DELETE CASCADE
 );
 

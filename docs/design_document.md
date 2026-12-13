@@ -69,9 +69,9 @@ flowchart TB
 
 | Agent | Purpose | Inputs | Outputs (fields) | When it runs | Dependencies |
 |---|---|---|---|---|---|
-| **Customer Simulator Agent** | Generates the next realistic customer message based on scenario, persona, and emotional progression. | `session_id`, `product_context`, `scenario`, `persona`, `emotional_progression`, `conversation_history`, `last_agent_reply` (optional) | `message_text`, `intended_emotion`, `intensity` (1-5), `escalation_signal` (bool), `notes` | On demand in Simulator mode to produce next customer turn (and can seed first message) | Session config, conversation history |
-| **Intent and Sentiment Analysis Agent** | Identifies customer intent, emotional state, frustration, and satisfaction trend per message. | `message_id`, `message_text`, `conversation_history`, `product_context` | `intent`, `intent_confidence`, `emotion`, `frustration_level` (0-1), `satisfaction_trend` (improving/stable/declining), `key_phrases`, `rationale` | Every customer turn (before/during coaching pipeline) | Customer message; history for trend |
-| **Knowledge Recommendation Agent** | Retrieves relevant KB content for the current turn using RAG. | `query_text` (customer message + recent context), `session_id`, `top_k`, `filters` (optional) | `recommendations[]` (`chunk_id`, `document_id`, `source`, `section`, `text`, `score`), `retrieval_query`, `confidence` | Every customer turn | Indexed KB (chunks+embeddings). Can run in parallel with Intent & Sentiment. |
+| **Customer Simulator Agent** | Generates the next realistic customer message based on scenario, persona, and emotional progression. | `product_context`, `scenario`, `persona`, `emotional_progression`, `conversation_history`, `turn_number` | `customer_message`, intended `current_emotion`, `conversation_state` | On demand in Simulator mode to produce next customer turn | Session config, conversation history |
+| **Intent and Sentiment Analysis Agent** | Identifies customer intent, emotional state, frustration, and satisfaction trend per message. | `current_customer_message`, recent text history, previous frustration scores, `product_context` | Fixed-label `intent` and `emotion`, integer `frustration_level` (0-10), `satisfaction_trend`, `confidence`, `reasoning` | Every customer turn | Customer message; history for trend |
+| **Knowledge Recommendation Agent** | Retrieves relevant KB content for the current turn using RAG. | Customer message, product/scenario, recent conversation text, `top_k` | Context-enriched `query_used`, source-linked recommendations with chunk IDs, sections, snippets, scores, and reasons; `no_relevant_result` | Every customer turn | Indexed KB (chunks+embeddings). Runs in parallel with Intent & Sentiment analysis. |
 | **Coaching and Response Suggestion Agent** | Suggests agent replies, evaluates tone/clarity, and gives improvement tips. | `customer_message`, `conversation_history`, `intent_sentiment_output`, `knowledge_recommendations`, `draft_agent_reply` (optional) | `suggested_reply`, `alternative_replies[]`, `tone_score` (0-1), `clarity_score` (0-1), `empathy_score` (0-1), `tips[]`, `risk_flags[]` | Every customer turn (after analysis & retrieval) | Intent & Sentiment output, Knowledge recommendations |
 | **Escalation Risk Monitor Agent** | Scores escalation likelihood with reasoning and recommended strategies. | `conversation_history`, `intent_sentiment_output`, `previous_risk_scores`, `coaching_output` (optional) | `risk_score` (0-1), `risk_level` (low/medium/high), `triggers[]`, `reasoning`, `recommended_actions[]` | Every customer turn (after analysis; can incorporate coaching) | Intent & Sentiment output, history/trend |
 | **Post-Interaction Summary Agent** | Produces end-of-session summary, sentiment journey, resolution quality score, and coaching recommendations. | `session`, `full_conversation_history`, `all_turn_analyses`, `all_coaching_feedback`, `all_escalation_scores`, `outcome` (optional) | `summary`, `sentiment_journey[]` (`turn`, `emotion`, `frustration`, `note`), `resolution_quality_score` (0-100), `resolution_status`, `strengths[]`, `improvements[]`, `personalized_coaching[]`, `metrics` | Once at session end | Full history and all per-turn outputs |
@@ -202,7 +202,7 @@ erDiagram
     }
 ```
 
-> Note: Milestone 1 implements `SESSION`, `MESSAGE`, `KB_DOCUMENT`, `KB_CHUNK` fully; turn-output/report tables are scaffolded in the database for Milestones 2–4.
+> Implementation update (Milestone 2 foundation): `TURN_ANALYSIS` is now persisted per customer message. `MESSAGE.intended_emotion` stores the simulator's reference label for evaluation only; the sentiment agent receives message text and conversation history, never this field. Knowledge recommendations continue to reference the existing `KB_CHUNK` and `RECOMMENDATION` tables.
 
 ### Session
 | Field | Type | Notes |
@@ -231,28 +231,26 @@ erDiagram
 ### TurnAnalysis
 | Field | Type | Notes |
 |---|---|---|
-| id | string (UUID) | PK |
+| id | integer | PK |
 | session_id | string (FK) | |
-| message_id | string (FK) | analyzed customer message |
-| intent | string | |
-| intent_confidence | float | 0-1 |
-| emotion | string | |
-| frustration_level | float | 0-1 |
-| satisfaction_trend | string | improving/stable/declining |
-| key_phrases | json | list |
-| rationale | text | |
-| raw_json | json | full agent output |
+| message_id | integer (FK, unique) | analyzed customer message |
+| intent | enum string | fixed label set in `app/schemas/agents.py` |
+| emotion | enum string | fixed label set in `app/schemas/agents.py` |
+| frustration_level | integer | 0-10 |
+| satisfaction_trend | enum string | improving/stable/declining |
+| confidence | float | 0-1 |
+| reasoning | text | brief explanation |
+| retrieval_query | text | context-enriched query used for recommendations |
 | created_at | datetime | |
 
 ### Recommendation
 | Field | Type | Notes |
 |---|---|---|
-| id | string (UUID) | PK |
-| session_id | string (FK) | |
-| message_id | string (FK) | triggering message |
-| chunk_references | json | list of chunk ids |
-| results | json | chunks with text, source, score |
-| retrieval_query | text | |
+| id | integer | PK |
+| message_id | integer (FK) | triggering customer message |
+| chunk_id | integer (FK) | retrieved KB chunk |
+| relevance_score | float | retrieval score |
+| rank | integer | rank in this turn's result list |
 | created_at | datetime | |
 
 ### CoachingFeedback
@@ -328,6 +326,8 @@ erDiagram
 | GET | `/api/sessions` | List sessions | - | array of session objects |
 | POST | `/api/sessions/{session_id}/end` | End session & generate report | `outcome?` | status, report id/summary |
 | POST | `/api/sessions/{session_id}/messages` | Add/send message (customer or agent) | `sender`, `text` | message, turn results (if customer) |
+| POST | `/api/sessions/{session_id}/turns` | Generate or submit a customer message, then analyze and retrieve in parallel | `customer_message?` | message, validated analysis, source-linked recommendations, elapsed time |
+| POST | `/api/sessions/{session_id}/messages/{message_id}/reply` | Save a human or scripted agent reply | `text` | saved reply |
 | GET | `/api/sessions/{session_id}/messages` | Get conversation history | - | messages[] |
 | GET | `/api/sessions/{session_id}/turns/{message_id}` | Get all agent outputs for a turn | - | analysis, recommendations, coaching, escalation |
 | GET | `/api/sessions/{session_id}/report` | Get post-interaction report | - | report object |
@@ -402,57 +402,48 @@ erDiagram
 }
 ```
 
-*Milestone 1 implements: session create/get/list, KB upload/list/reindex, KB retrieve, health. Message/turn/report endpoints are outlined for subsequent milestones.*
+*Milestone 1 implements: session create/get/list, KB upload/list/reindex, KB retrieve, health. Milestone 2 adds the customer turn and reply endpoints; coaching, escalation, and report endpoints remain future work.*
 
 ## 6. Agent Output Schemas (Sample JSON)
 
 ### 6.1 Customer Simulator Agent
 ```json
 {
-  "message_text": "Hi, I was charged twice for my subscription this month and I'm really frustrated.",
-  "intended_emotion": "frustrated",
-  "intensity": 4,
-  "escalation_signal": false,
-  "notes": "Customer opens with billing issue; persona impatient, progression moving toward anger if unresolved."
+  "customer_message": "Hi, I was charged twice for my subscription this month and I'm really frustrated.",
+  "current_emotion": "frustrated",
+  "conversation_state": "continuing"
 }
 ```
 
 ### 6.2 Intent and Sentiment Analysis Agent
 ```json
 {
-  "intent": "billing_dispute_duplicate_charge",
-  "intent_confidence": 0.96,
+  "intent": "billing_issue",
   "emotion": "frustrated",
-  "frustration_level": 0.78,
+  "frustration_level": 7,
   "satisfaction_trend": "declining",
-  "key_phrases": ["charged twice", "subscription", "this month"],
-  "rationale": "Customer explicitly reports duplicate billing and expresses frustration."
+  "confidence": 0.9,
+  "reasoning": "Customer reports duplicate billing and expresses frustration."
 }
 ```
 
 ### 6.3 Knowledge Recommendation Agent
 ```json
 {
-  "retrieval_query": "charged twice subscription billing duplicate charge refund",
-  "confidence": 0.88,
+  "query_used": "ShopNest ecommerce duplicate charge customer: charged twice",
   "recommendations": [
     {
-      "chunk_id": "chk_123",
-      "document_id": "doc_billing",
+      "chunk_id": 123,
+      "document_id": 12,
+      "title": "Duplicate Charges",
       "source": "billing_faq.md",
       "section": "Duplicate Charges",
-      "text": "If you see a duplicate charge, first confirm whether one is a pending authorization...",
-      "score": 0.91
-    },
-    {
-      "chunk_id": "chk_124",
-      "document_id": "doc_refunds",
-      "source": "refund_policy.md",
-      "section": "Refund Timelines",
-      "text": "Approved refunds are returned to the original payment method within 5-7 business days...",
-      "score": 0.84
+      "snippet": "If you see a duplicate charge, first confirm whether one is a pending authorization...",
+      "relevance_score": 0.91,
+      "reason": "This section addresses the duplicate charge described in the conversation."
     }
-  ]
+  ],
+  "no_relevant_result": false
 }
 ```
 

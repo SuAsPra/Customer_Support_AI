@@ -1,5 +1,6 @@
 import pytest
-from app.services.rag.retriever import KnowledgeRetriever, EmptyQueryError
+from app.models.kb import KBChunk, KBDocument
+from app.services.rag.retriever import EmptyQueryError, KnowledgeRetriever, RetrievalError
 
 def test_retriever_query_and_threshold(test_vector_store, embedding_service):
     # Seed vector store with policy chunk
@@ -76,3 +77,85 @@ def test_retriever_empty_query_raises_error(test_vector_store, embedding_service
     )
     with pytest.raises(EmptyQueryError):
         retriever.retrieve("   ")
+
+
+def test_retriever_resolves_legacy_chunk_index_to_relational_id(
+    db_session, test_vector_store, embedding_service
+):
+    policy_text = "ShopNest refunds are approved within two business days after inspection."
+    document = KBDocument(
+        filename="refund_policy.md",
+        doc_type="markdown",
+        product_domain="ecommerce",
+        file_hash="a" * 64,
+        status="indexed",
+        chunk_count=1,
+    )
+    db_session.add(document)
+    db_session.flush()
+    chunk = KBChunk(
+        document_id=document.id,
+        chunk_index=0,
+        text=policy_text,
+        section="Refund Processing",
+        page_number=1,
+        token_count=12,
+        embedding_ref=f"chunk_{document.id}_0",
+    )
+    db_session.add(chunk)
+    db_session.flush()
+
+    test_vector_store.add_chunks(
+        chunk_ids=[f"chunk_{document.id}_0"],
+        embeddings=[embedding_service.embed_texts([policy_text])[0]],
+        documents=[policy_text],
+        metadatas=[
+            {
+                "document_id": document.id,
+                "chunk_index": 0,
+                "source_filename": document.filename,
+                "page_number": 1,
+                "section": "Refund Processing",
+                "product_domain": "ecommerce",
+            }
+        ],
+    )
+    retriever = KnowledgeRetriever(
+        vector_store=test_vector_store,
+        embedding_service=embedding_service,
+        default_threshold=0.35,
+    )
+
+    response = retriever.retrieve(policy_text, db=db_session)
+
+    assert response.has_relevant_evidence is True
+    assert response.results[0].chunk_id == chunk.id
+    assert response.results[0].chunk_id != 0
+
+
+def test_retriever_rejects_unlinked_vector_without_database(
+    test_vector_store, embedding_service
+):
+    policy_text = "ShopNest refunds are approved within two business days after inspection."
+    test_vector_store.add_chunks(
+        chunk_ids=["chunk_1_0"],
+        embeddings=[embedding_service.embed_texts([policy_text])[0]],
+        documents=[policy_text],
+        metadatas=[
+            {
+                "document_id": 1,
+                "chunk_index": 0,
+                "source_filename": "refund_policy.md",
+                "page_number": 1,
+                "section": "Refund Processing",
+            }
+        ],
+    )
+    retriever = KnowledgeRetriever(
+        vector_store=test_vector_store,
+        embedding_service=embedding_service,
+        default_threshold=0.35,
+    )
+
+    with pytest.raises(RetrievalError, match="database session is required"):
+        retriever.retrieve(policy_text)

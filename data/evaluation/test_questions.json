@@ -142,5 +142,177 @@
     "expected_section": "4. Modifying Shipping Addresses and Order Cancellations",
     "expected_keywords": ["two (2) hours", "shipping addresses can only be changed", "Cancel Order"],
     "is_escalation_risk": false
+  },
+  {
+    "id": "Q17",
+    "scenario": "Vague Follow-up: Tracking Has Not Moved",
+    "customer_question": "It still has not moved since yesterday. Is that normal?",
+    "conversation_history": [
+      "Customer: The shipping email says the order has left the warehouse.",
+      "Agent: The tracking page currently shows only that the shipping label was created."
+    ],
+    "expected_document": "shipping_and_delivery_policy.pdf",
+    "expected_section": "2. Order Tracking and Carrier Scans",
+    "expected_keywords": ["twenty-four (24) to forty-eight (48) hours", "initial tracking scans"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q18",
+    "scenario": "Vague Follow-up: Device Still Will Not Power On",
+    "customer_question": "I tried that and it still will not turn on.",
+    "conversation_history": [
+      "Customer: The red light blinks three times and the headphones beep when connected to USB-C.",
+      "Agent: Try a 5V/2A wall adapter and leave the device charging for 30 minutes."
+    ],
+    "expected_document": "hardware_troubleshooting_guide.pdf",
+    "expected_section": "2. Battery Charging and Power Diagnostics",
+    "expected_keywords": ["blinking Red LED", "triple beep", "5V/2A"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q19",
+    "scenario": "Vague Follow-up: Gaming Audio Delay",
+    "customer_question": "It is doing the same thing whenever I play.",
+    "conversation_history": [
+      "Customer: Audio is delayed while I play games on my phone.",
+      "Agent: The ApexPro supports Low Latency Gaming Mode."
+    ],
+    "expected_document": "hardware_troubleshooting_guide.pdf",
+    "expected_section": "3. Bluetooth Audio Latency, Stuttering, and Interference",
+    "expected_keywords": ["Low Latency Gaming Mode", "Triple-tap", "45ms"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q20",
+    "scenario": "Vague Follow-up: Delivered but Missing",
+    "customer_question": "It says they left it here, but there is nothing at my door.",
+    "conversation_history": [
+      "Customer: My order is important and the carrier tracking page says delivered this morning.",
+      "Agent: Please check nearby entrances and ask household members or building reception."
+    ],
+    "expected_document": "shipping_and_delivery_policy.pdf",
+    "expected_section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+    "expected_keywords": ["forty-eight (48) hours", "Lost In Transit Claim", "replacement shipment"],
+    "is_escalation_risk": true
+  },
+  {
+    "id": "Q21",
+    "scenario": "Vague Follow-up: Old Address Remains",
+    "customer_question": "I changed it, but the old one is still showing.",
+    "conversation_history": [
+      "Customer: I placed an order an hour ago and used my previous apartment address.",
+      "Agent: Address changes may be available before the order enters processing."
+    ],
+    "expected_document": "shipping_and_delivery_policy.pdf",
+    "expected_section": "4. Modifying Shipping Addresses and Order Cancellations",
+    "expected_keywords": ["two (2) hours", "shipping addresses can only be changed", "Cancel Order"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q22",
+    "scenario": "Returns: Opened Earbud Seal",
+    "customer_question": "I opened the hygienic seal on the in-ear earbuds but only tested them once. Can I send them back?",
+    "expected_document": "returns_and_refunds_policy.pdf",
+    "expected_section": "2. Non-Returnable and Excluded Items",
+    "expected_keywords": ["in-ear earphones", "protective hygienic seal", "opened or broken"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q23",
+    "scenario": "Price Adjustment Window",
+    "customer_question": "The same headphones are $30 cheaper on your website 10 days after I bought them. Can you adjust the price?",
+    "expected_document": "billing_and_warranty_faq.pdf",
+    "expected_section": "4. 14-Day Price Adjustment Guarantee",
+    "expected_keywords": ["fourteen (14) days", "price difference", "official ApexGear sales"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q24",
+    "scenario": "Warranty After Normal Use",
+    "customer_question": "My speaker stopped working after six months of normal use. What does the warranty cover?",
+    "expected_document": "billing_and_warranty_faq.pdf",
+    "expected_section": "3. One-Year Limited Manufacturer Warranty",
+    "expected_keywords": ["one (1) year limited manufacturer warranty", "speaker driver failure", "materials and workmanship"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q25",
+    "scenario": "Factory Reset Steps",
+    "customer_question": "What exact buttons do I hold to factory-reset the ApexPro headphones?",
+    "expected_document": "hardware_troubleshooting_guide.pdf",
+    "expected_section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+    "expected_keywords": ["Power button", "Volume Down", "ten (10) seconds", "flash purple"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q26",
+    "scenario": "Refund Delayed Beyond Timeline",
+    "customer_question": "The return arrived 13 business days ago, and I still have no refund. What is the escalation process?",
+    "expected_document": "returns_and_refunds_policy.pdf",
+    "expected_section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+    "expected_keywords": ["ten (10) business days", "Tier-2 Finance Support", "BILLING-DELAY"],
+    "is_escalation_risk": true
+  },
+  {
+    "id": "Q27",
+    "scenario": "Pending Charge After Failed Checkout",
+    "customer_question": "Checkout showed an error, but my bank shows a pending amount. When should it disappear?",
+    "expected_document": "billing_and_warranty_faq.pdf",
+    "expected_section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+    "expected_keywords": ["pre-authorization hold", "three to five (3-5) business days", "drop off automatically"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q28",
+    "scenario": "Shipping Price and Free-Shipping Threshold",
+    "customer_question": "What is the standard delivery cost, and what order total qualifies for free shipping?",
+    "expected_document": "shipping_and_delivery_policy.pdf",
+    "expected_section": "1. Shipping Methods, Costs, and Delivery Times",
+    "expected_keywords": ["Standard Shipping", "Free on orders above $50", "$4.99"],
+    "is_escalation_risk": false
+  },
+  {
+    "id": "Q29",
+    "scenario": "Unanswerable: Personal Order Status",
+    "customer_question": "Please look up order AG-48291 and tell me the exact location of my package right now.",
+    "conversation_history": [],
+    "expected_document": null,
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_escalation_risk": false,
+    "answerable": false
+  },
+  {
+    "id": "Q30",
+    "scenario": "Unanswerable: Product Stock by Store",
+    "customer_question": "Does the downtown Seattle store have the blue ApexPro headphones in stock today?",
+    "conversation_history": [],
+    "expected_document": null,
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_escalation_risk": false,
+    "answerable": false
+  },
+  {
+    "id": "Q31",
+    "scenario": "Unanswerable: Current Store Address",
+    "customer_question": "What is the street address and today's opening hours for your Portland retail store?",
+    "conversation_history": [],
+    "expected_document": null,
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_escalation_risk": false,
+    "answerable": false
+  },
+  {
+    "id": "Q32",
+    "scenario": "Unanswerable: Account-Specific Refund",
+    "customer_question": "Can you confirm whether my personal refund was deposited into my bank account this morning?",
+    "conversation_history": [],
+    "expected_document": null,
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_escalation_risk": true,
+    "answerable": false
   }
 ]

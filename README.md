@@ -2,7 +2,7 @@
 
 An AI platform that coaches support agents during live text-based conversations. A pipeline of AI agents analyzes customer intent and mood, retrieves relevant knowledge (RAG), suggests responses, evaluates tone/clarity, monitors escalation risk, and produces post-interaction coaching reports. The console is designed as three panels: conversation, real-time coaching feed, and knowledge recommendations.
 
-**Current status:** Milestone 1 implemented (design, research, session configuration module, KB ingestion & RAG pipeline, sample KB + retrieval test set). Milestones 2–4 are scaffolded in data models and design.
+**Current status:** Milestone 1 implemented. Milestone 2 foundation includes prompt-backed customer simulation, intent/sentiment analysis, grounded knowledge recommendations, and a per-turn API pipeline. Team evaluation datasets, human scoring, measurements, and the final milestone report remain to be completed; see [docs/milestone2_plan.md](./docs/milestone2_plan.md).
 
 ## Project Overview and Features
 
@@ -29,7 +29,7 @@ An AI platform that coaches support agents during live text-based conversations.
 | Vector DB | ChromaDB (persistent) | Local persistent store for embeddings/metadata |
 | Embeddings | sentence-transformers `all-MiniLM-L6-v2` (default) | Local, no API cost; pluggable via config |
 | PDF extraction | pypdf | Text extraction for PDFs |
-| LLM (M2+) | OpenAI / Gemini / Anthropic / Ollama | Configurable; not required for M1 RAG/session config |
+| LLM (M2+) | OpenAI-compatible endpoints or Ollama | Configurable; required for simulator and analysis agents |
 | Frontend (M3) | React or Streamlit (TBD) | Placeholder in `frontend/` for Milestone 3 |
 | Tools | Git, pytest, Swagger/Postman | |
 
@@ -37,30 +37,16 @@ An AI platform that coaches support agents during live text-based conversations.
 
 ```
 .
-├── backend/
-│   ├── app/
-│   │   ├── api/             # sessions, kb, health routes
-│   │   ├── core/            # configuration
-│   │   ├── db/              # SQLAlchemy engine/models
-│   │   ├── models/          # Pydantic schemas
-│   │   ├── rag/             # extract, chunk, vectorstore
-│   │   ├── services/        # session_service, kb_service
-│   │   └── main.py          # FastAPI app
-│   ├── scripts/
-│   │   └── evaluate_retrieval.py
-│   └── requirements.txt
-├── docs/
-│   ├── design_document.md   # architecture, agents, orchestration, ERD, API, schemas
-│   ├── decisions.md         # decision log
-│   ├── retrieval_test_results.md
-│   └── research/            # 5 study summaries
-├── sample_kb/
-│   ├── shopnest/            # FAQ, refund_policy, shipping_and_delivery, troubleshooting
-│   ├── retrieval_test_set.json
-│   └── scenarios.md
-├── frontend/                # placeholder (Milestone 3)
+├── app/                     # FastAPI app, API routes, models, RAG and agents
+├── data/
+│   ├── evaluation/          # retrieval questions and evaluation script
+│   └── sample_docs/         # sample PDF knowledge base
+├── docs/                    # design, decisions, milestone plan and test report
+├── prompts/                 # versioned Milestone 2 agent prompts
+├── sample_kb/shopnest/      # fictional ShopNest markdown knowledge base
+├── tests/                   # API, RAG, and agent tests
+├── requirements.txt
 ├── .env.example
-├── .gitignore
 └── README.md
 ```
 
@@ -70,13 +56,13 @@ An AI platform that coaches support agents during live text-based conversations.
 - **Git**
 - **pip** and virtual environment support
 - **Internet access** on first run to download the local embedding model (`sentence-transformers/all-MiniLM-L6-v2`) unless cached
-- (Optional, Milestone 2+) LLM API key (OpenAI/Gemini/Anthropic) or local Ollama
+- (Optional, Milestone 2+) OpenAI-compatible API key or local Ollama
 
 ## Installation Steps
 
 1. **Open project root**
    ```powershell
-   cd C:\Customer_Service_AI
+   cd C:\Customer_Support_AI
    ```
 2. **Create and activate a Python 3.12 virtual environment**
    - Windows (PowerShell):
@@ -89,17 +75,17 @@ An AI platform that coaches support agents during live text-based conversations.
      python3.12 -m venv .venv
      source .venv/bin/activate
      ```
-3. **Install backend dependencies**
+3. **Install project dependencies** (includes PyTorch, Sentence Transformers and ChromaDB; these downloads can be large)
    ```bash
    python -m pip install --upgrade pip
-   python -m pip install -r backend/requirements.txt
+   python -m pip install -r requirements.txt
    ```
    On Windows with Python 3.12, `chroma-hnswlib` may need Microsoft C++ Build Tools to build its native extension. Python 3.11 has a prebuilt Windows wheel for the pinned version.
 4. **Create environment file**
    ```powershell
    copy .env.example .env
    ```
-   Edit `.env` as needed (see below). Defaults are sufficient for Milestone 1.
+   Edit `.env` as needed (see below). The embedding model downloads on first use if it is not already cached; allow internet access for that first run.
 
 ## Environment Variable Configuration
 
@@ -108,23 +94,25 @@ Copy `.env.example` to `.env`. Key variables:
 | Variable | Default | Purpose |
 |---|---|---|
 | `APP_ENV` | `development` | Environment name |
-| `APP_HOST` / `APP_PORT` | `0.0.0.0` / `8000` | Backend bind host/port |
-| `DATABASE_URL` | `sqlite:///./data/app.db` | Relational DB connection (SQLite by default) |
-| `LLM_PROVIDER` | `none` | `openai`/`gemini`/`anthropic`/`ollama`/`none` (M2+) |
-| `OPENAI_API_KEY` / `GEMINI_API_KEY` / `ANTHROPIC_API_KEY` | empty | LLM credentials (M2+) |
-| `OLLAMA_BASE_URL` / `OLLAMA_MODEL` | local defaults | Local Ollama config (M2+) |
-| `EMBEDDING_PROVIDER` | `sentence-transformers` | Embedding backend |
-| `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Embedding model |
-| `CHROMA_PERSIST_DIR` | `./data/chroma` | Vector store persistence path |
-| `CHUNK_SIZE` / `CHUNK_OVERLAP` | `450` / `60` | Token-target chunking params (approx) |
-| `RETRIEVAL_TOP_K` | `5` | Default number of retrieved chunks |
-| `UPLOAD_DIR` | `./data/uploads` | Uploaded KB file storage |
+| `PORT` | `8000` | Backend port |
+| `DATABASE_URL` | `sqlite:///./support_coaching.db` | Relational DB connection (SQLite by default) |
+| `LLM_PROVIDER` | `none` | `openai-compatible`/`ollama`/`none` (M2+) |
+| `LLM_API_KEY` | empty | Credential for hosted OpenAI-compatible endpoint |
+| `LLM_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible API base URL |
+| `LLM_MODEL` | empty | Model name supported by the configured endpoint |
+| `LLM_TIMEOUT_SECONDS` | `30` | Per-request timeout |
+| `KNOWLEDGE_QUERY_REWRITE` | `False` | Rewrite context into a standalone retrieval query (adds one LLM call) |
+| `EMBEDDING_MODEL_NAME` | `all-MiniLM-L6-v2` | Local embedding model |
+| `CHROMA_PERSIST_DIR` | `./chroma_storage` | Vector store persistence path |
+| `CHUNK_SIZE_TOKENS` / `CHUNK_OVERLAP_TOKENS` | `220` / `40` | Chunking parameters |
+| `RETRIEVAL_TOP_K` | `4` | Default number of retrieved chunks |
+| `RETRIEVAL_SIMILARITY_THRESHOLD` | `0.35` | Minimum retrieval relevance score |
 
 > **Security:** Never commit `.env` or API keys. `.gitignore` excludes `.env`, `data/`, vector stores, and uploads.
 
 ## Database Setup
 
-- **Relational DB (default):** SQLite at `./data/app.db` (auto-created on first run). Tables are created automatically at app startup (`Base.metadata.create_all`). No manual migration step required for Milestone 1.
+- **Relational DB (default):** SQLite at `./support_coaching.db` (auto-created on first run). Tables are created at startup and the small Milestone 2 additions are migrated automatically.
 - **PostgreSQL (optional):** set `DATABASE_URL` (e.g. `postgresql+psycopg://user:pass@host:5432/dbname`) and install an appropriate driver (e.g. `psycopg[binary]`) if needed.
 - **Vector DB:** ChromaDB persists to `CHROMA_PERSIST_DIR` (default `./data/chroma`) automatically during indexing.
 
@@ -133,7 +121,7 @@ Copy `.env.example` to `.env`. Key variables:
 From the repository root with the virtual environment activated:
 
 ```bash
-uvicorn app.main:app --app-dir backend --reload --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 - API base: `http://localhost:8000`
@@ -155,11 +143,11 @@ uvicorn app.main:app --app-dir backend --reload --host 0.0.0.0 --port 8000
 3. **Verify indexing** via `GET /api/kb/documents` (status `indexed`, `chunk_count`, errors if any).
 4. **Retrieve** via `POST /api/kb/retrieve` with `{"query": "...", "top_k": 5}` to get ranked chunks with `source`, `section`, `score`, and text.
 5. **Reindex** a document if needed: `POST /api/kb/documents/{doc_id}/reindex`.
-6. **Evaluate** against the 15-question test set:
+6. **Evaluate** against the existing retrieval questions:
    ```bash
-   python backend/scripts/evaluate_retrieval.py
+   python data/evaluation/evaluate_retrieval.py
    ```
-   Updates `docs/retrieval_test_results.md` with summary and per-question actual results.
+   The script prints the metrics and per-question results; record measured outcomes in `docs/retrieval_test_results.md`.
 
 **RAG design choices (documented):** chunk ~450 tokens, overlap ~60, heading-aware splitting, `all-MiniLM-L6-v2` embeddings, ChromaDB cosine space, top-k 5. See `docs/design_document.md` and `docs/decisions.md`.
 
@@ -198,6 +186,19 @@ POST /api/kb/retrieve
 { "query": "I was charged twice for my subscription. What should I do?", "top_k": 5 }
 ```
 
+### Milestone 2 turn pipeline
+
+Configure `.env` with `LLM_PROVIDER=openai-compatible` (or `ollama`), `LLM_BASE_URL`, `LLM_MODEL`, and the appropriate `LLM_API_KEY` if required. The implementation uses the OpenAI-compatible Chat Completions JSON response format; native Gemini/Anthropic APIs are not wired directly.
+
+- `POST /api/sessions/{session_id}/turns` with `{}` generates the next customer message for a simulator session. For manual/replay sessions, pass `{"customer_message":"..."}`.
+- Each turn runs intent/sentiment analysis and context-enriched KB retrieval in parallel, validates the outputs, and saves the message, analysis, and source chunk references.
+- `POST /api/sessions/{session_id}/messages/{message_id}/reply` with `{"text":"..."}` saves the human or scripted reply; the next simulator turn will use it as context.
+- The turn response includes the intended simulator emotion for evaluation. This label is stored separately and is not included in the sentiment-agent input.
+
+## Milestone 2 Run and Demo Guide
+
+For Windows PowerShell setup, Swagger click-by-click instructions, example requests, screenshots, evaluation commands, and a short presentation script, see [to_run.md](./to_run.md).
+
 ## Milestone 1 Demonstration Guide
 
 During review, demonstrate:
@@ -214,7 +215,7 @@ Supporting artifacts: `docs/design_document.md`, `docs/research/*`, `docs/retrie
 
 | Issue | Possible cause | Fix |
 |---|---|---|
-| `ModuleNotFoundError: app` when starting | Run from wrong directory or missing `--app-dir` | Run from repo root: `uvicorn app.main:app --app-dir backend ...` |
+| `ModuleNotFoundError: app` when starting | Run from wrong directory | Run from the repository root: `python -m uvicorn app.main:app --reload --port 8000` |
 | First upload/index is slow or hangs | Downloading embedding model | Wait for `all-MiniLM-L6-v2` download; ensure internet on first run |
 | `pydantic_core._pydantic_core` import error | The virtual environment was created with a different Python version than the installed native wheel | Recreate the environment explicitly with `py -3.12 -m venv .venv` (or `py -3.11`) and reinstall requirements |
 | `sentence-transformers`/torch install issues on Windows | Heavy deps/build issues | Use Python 3.11 or 3.12, upgrade pip (`python -m pip install -U pip`), install CPU wheels; retry install |

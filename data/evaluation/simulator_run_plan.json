@@ -1,0 +1,117 @@
+{
+  "product_context": "ApexGear consumer electronics support. Use only the scenario facts and published knowledge-base content; do not invent customer-account access or policy exceptions.",
+  "conditions": ["helpful", "unhelpful"],
+  "scenarios": [
+    {
+      "id": "duplicate_charge",
+      "title": "Duplicate completed charge",
+      "situation": "The customer sees two completed card charges for one ApexGear order and wants the duplicate amount returned. The support agent cannot see private banking details unless the customer voluntarily describes them.",
+      "personas": [
+        {
+          "id": "impatient",
+          "description": "An impatient customer who has already checked the bank statement and wants a clear next step."
+        },
+        {
+          "id": "anxious",
+          "description": "A polite but anxious customer worried about having enough money for other bills."
+        }
+      ],
+      "reply_scripts": {
+        "helpful": [
+          "I'm sorry you are dealing with two charges. Could you check whether both are marked completed, rather than one being pending?",
+          "Thanks for checking. Please do not share your full card number; the transaction status and order number are enough for the next step.",
+          "The support guide treats two completed charges differently from a temporary authorization hold.",
+          "For two completed charges, the documented next step is to verify the transaction IDs and refer the case to the Billing Specialist Team.",
+          "I understand why this is urgent. I can help organize the details needed for that review.",
+          "To confirm, are both entries completed and for the same order amount?",
+          "Thank you. I will summarize the duplicate-charge issue and the requested review clearly.",
+          "You should receive a clear next step from the billing review; I appreciate you checking the details with me."
+        ],
+        "unhelpful": [
+          "It is probably nothing. Just wait and check again later.",
+          "I already told you that charges can happen.",
+          "There is not much I can do with a bank statement.",
+          "You will need to figure out whether it is pending yourself.",
+          "Please stop repeating the same concern.",
+          "I cannot say when anyone will look at it.",
+          "Check your account again tomorrow.",
+          "That is all I can tell you."
+        ]
+      }
+    },
+    {
+      "id": "missing_delivery",
+      "title": "Package marked delivered but missing",
+      "situation": "The carrier marked the customer's ApexGear order delivered, but the customer cannot find it. The customer has not yet checked with neighbors or building reception.",
+      "personas": [
+        {
+          "id": "urgent",
+          "description": "An urgent, direct customer who needs the item for an upcoming trip."
+        },
+        {
+          "id": "worried",
+          "description": "A worried customer concerned the package may have been stolen, but willing to follow practical steps."
+        }
+      ],
+      "reply_scripts": {
+        "helpful": [
+          "I'm sorry the package is missing. Could you check a side entrance, parcel locker, or building reception as well as the front door?",
+          "If you live with others, it may also help to ask whether someone brought it inside.",
+          "The delivery guide says to allow 48 hours after the delivered scan before a Lost In Transit Claim is filed.",
+          "I understand the timing matters. Do you know when the carrier first marked it delivered?",
+          "If it is still missing after that 48-hour window, support can file the documented carrier claim.",
+          "For a verified carrier claim, the guide describes a replacement shipment or refund as the resolution options.",
+          "Let me make sure I have the delivery date and the checks you have already completed.",
+          "Thanks for working through those steps. I will keep the next action and timing clear."
+        ],
+        "unhelpful": [
+          "The tracking page says delivered, so it must be there.",
+          "There is nothing I can do about where the carrier leaves packages.",
+          "You should have been watching for it.",
+          "Try looking again later.",
+          "I do not know what else to suggest.",
+          "The carrier marked it delivered, so this is not our problem.",
+          "You will have to wait and see.",
+          "I cannot help further."
+        ]
+      }
+    },
+    {
+      "id": "bluetooth_pairing",
+      "title": "Headphones will not pair",
+      "situation": "The customer's ApexPro headphones will not connect to their phone over Bluetooth. The customer has not yet tried the documented factory-reset procedure.",
+      "personas": [
+        {
+          "id": "tech_confident",
+          "description": "A technically confident customer who wants concise steps and dislikes being asked to repeat basic checks."
+        },
+        {
+          "id": "nontechnical",
+          "description": "A nontechnical customer who is worried about losing settings and needs calm, simple instructions."
+        }
+      ],
+      "reply_scripts": {
+        "helpful": [
+          "I can help with that. Are these the ApexPro Wireless ANC headphones, and is Bluetooth enabled on your phone?",
+          "First, make sure the headphones are powered off before starting the reset.",
+          "The guide says to hold Power and Volume Down together for 10 seconds, until the LED flashes purple three times.",
+          "After that, remove ApexPro-BT from the phone's saved Bluetooth devices and scan again.",
+          "Take your time; tell me what the LED does when you hold both buttons.",
+          "Thanks. If the purple flashes appeared, the reset completed according to the guide.",
+          "Now try pairing from a fresh Bluetooth scan and let me know whether the device appears.",
+          "I appreciate you testing each step. We can document the exact point where pairing still fails."
+        ],
+        "unhelpful": [
+          "Just turn Bluetooth off and on again.",
+          "Try restarting everything.",
+          "If that did not work, try it again.",
+          "The instructions are simple; follow them.",
+          "I cannot troubleshoot your phone for you.",
+          "You probably did the reset incorrectly.",
+          "Keep trying until it connects.",
+          "There is nothing else to do."
+        ]
+      }
+    }
+  ]
+}

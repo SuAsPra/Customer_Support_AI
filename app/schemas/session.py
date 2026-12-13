@@ -41,3 +41,6 @@ class SessionResponse(BaseModel):
     transcript: Optional[ReplayTranscriptResponse] = None
 
     model_config = ConfigDict(from_attributes=True)
+
+class AgentReplyRequest(BaseModel):
+    text: str = Field(..., min_length=1, description="Human or scripted support agent reply")

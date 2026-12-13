@@ -96,6 +96,7 @@ class KnowledgeRetriever:
         # 3. Filter by relevance threshold and format results
         chunk_results: List[ChunkResult] = []
         filtered_out_count = 0
+        resolved_chunk_ids: Dict[tuple[int, int], int] = {}
 
         for item in raw_results:
             score = item["relevance_score"]
@@ -105,15 +106,51 @@ class KnowledgeRetriever:
                 filtered_out_count += 1
                 continue
 
-            # Resolve relational chunk_id if available
             chunk_id_val = meta.get("chunk_id")
-            if not chunk_id_val:
-                # Parse from chunk_id_str (format: chunk_{doc_id}_{chunk_index})
-                chunk_id_str = item.get("chunk_id_str", "")
-                parts = chunk_id_str.split("_")
-                chunk_id_val = int(parts[-1]) if len(parts) >= 3 and parts[-1].isdigit() else item["rank"]
-
             document_id_val = int(meta.get("document_id", 0))
+            if chunk_id_val is None or int(chunk_id_val) <= 0:
+                if db is None:
+                    raise RetrievalError(
+                        "A database session is required to resolve a vector result to its knowledge-base chunk."
+                    )
+
+                chunk_index_val = meta.get("chunk_index")
+                if chunk_index_val is None:
+                    chunk_id_str = item.get("chunk_id_str", "")
+                    parts = chunk_id_str.split("_")
+                    if (
+                        len(parts) >= 3
+                        and parts[0] == "chunk"
+                        and parts[1].isdigit()
+                        and parts[2].isdigit()
+                    ):
+                        document_id_val = document_id_val or int(parts[1])
+                        chunk_index_val = int(parts[2])
+                if document_id_val <= 0 or chunk_index_val is None:
+                    raise RetrievalError(
+                        "Vector metadata is missing a valid document ID or chunk index."
+                    )
+
+                chunk_index = int(chunk_index_val)
+                chunk_ref = (document_id_val, chunk_index)
+                if chunk_ref not in resolved_chunk_ids:
+                    row = (
+                        db.query(KBChunk.id)
+                        .filter(
+                            KBChunk.document_id == document_id_val,
+                            KBChunk.chunk_index == chunk_index,
+                        )
+                        .first()
+                    )
+                    if row is None:
+                        raise RetrievalError(
+                            "Retrieved vector chunk "
+                            f"{document_id_val}/{chunk_index} has no relational KB record."
+                        )
+                    resolved_chunk_ids[chunk_ref] = row[0]
+                chunk_id_val = resolved_chunk_ids[chunk_ref]
+            else:
+                chunk_id_val = int(chunk_id_val)
 
             # If DB session provided, optionally verify against relational table
             page_number_val = int(meta.get("page_number", 1))

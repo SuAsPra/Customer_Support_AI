@@ -25,9 +25,13 @@ class Settings(BaseSettings):
     RETRIEVAL_TOP_K: int = 4
     RETRIEVAL_SIMILARITY_THRESHOLD: float = 0.35
 
-    # LLM Settings (Placeholders for Milestone 2)
+    # LLM Settings (OpenAI-compatible APIs, including local Ollama endpoints)
     LLM_PROVIDER: str = "none"
     LLM_API_KEY: Optional[str] = None
+    LLM_BASE_URL: str = "https://api.openai.com/v1"
+    LLM_MODEL: Optional[str] = None
+    LLM_TIMEOUT_SECONDS: float = 30.0
+    KNOWLEDGE_QUERY_REWRITE: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",

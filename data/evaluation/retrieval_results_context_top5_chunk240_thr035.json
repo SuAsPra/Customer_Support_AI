@@ -1,0 +1,1442 @@
+{
+  "dataset": "data\\evaluation\\test_questions.json",
+  "query_mode": "context",
+  "top_k": 5,
+  "chunk_size_tokens": 240,
+  "score_threshold": 0.35,
+  "metrics": {
+    "question_count": 32,
+    "answerable_count": 28,
+    "unanswerable_count": 4,
+    "source_hit_at_k": 1.0,
+    "section_hit_at_k": 1.0,
+    "no_answer_accuracy": 0.0,
+    "false_positive_unanswerable": 4,
+    "keyword_coverage": 1.0,
+    "mean_retrieval_ms": 37.345
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "scenario": "Damaged Item on Arrival",
+      "answerable": true,
+      "query": "ApexGear customer support Damaged Item on Arrival Customer: My ApexPro headphones arrived today with a cracked headband and shattered box. How do I get an immediate replacement?",
+      "expected_document": "returns_and_refunds_policy.pdf",
+      "expected_section": "3. Damaged or Defective Items Upon Delivery",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 38.44,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.6659
+        },
+        {
+          "rank": 2,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.5091
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "3. One-Year Limited Manufacturer Warranty",
+          "score": 0.507
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.461
+        },
+        {
+          "rank": 5,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.4478
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "scenario": "Delayed Refund Escalation",
+      "answerable": true,
+      "query": "ApexGear customer support Delayed Refund Escalation Customer: I returned my earbuds two weeks ago and tracking says you received them 12 days ago, but I still have not received my refund. This is ridiculous, where is my money?",
+      "expected_document": "returns_and_refunds_policy.pdf",
+      "expected_section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 37.24,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+          "score": 0.6539
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "1. Standard 30-Day Return Policy",
+          "score": 0.5735
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "General",
+          "score": 0.5625
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5544
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.5407
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "scenario": "Bluetooth Pairing Failure",
+      "answerable": true,
+      "query": "ApexGear customer support Bluetooth Pairing Failure Customer: My ApexPro headphones won't connect to my phone via Bluetooth. How do I factory reset them?",
+      "expected_document": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 36.96,
+      "results": [
+        {
+          "rank": 1,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.7978
+        },
+        {
+          "rank": 2,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "3. Bluetooth Audio Latency, Stuttering, and Interference",
+          "score": 0.4722
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.3858
+        },
+        {
+          "rank": 4,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.3655
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "3. One-Year Limited Manufacturer Warranty",
+          "score": 0.3518
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "scenario": "Charging Port & LED Indicators",
+      "answerable": true,
+      "query": "ApexGear customer support Charging Port & LED Indicators Customer: My device isn't turning on and when I plug in the USB-C cable the red light just blinks with a triple beep. What does that mean?",
+      "expected_document": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "2. Battery Charging and Power Diagnostics",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 39.97,
+      "results": [
+        {
+          "rank": 1,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "2. Battery Charging and Power Diagnostics",
+          "score": 0.6667
+        },
+        {
+          "rank": 2,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "2. Battery Charging and Power Diagnostics",
+          "score": 0.5611
+        },
+        {
+          "rank": 3,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.3906
+        },
+        {
+          "rank": 4,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.3793
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.3518
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "scenario": "Audio Stuttering & Gaming Latency",
+      "answerable": true,
+      "query": "ApexGear customer support Audio Stuttering & Gaming Latency Customer: There is a noticeable sound delay when playing games on my phone. Can I reduce the audio latency?",
+      "expected_document": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "3. Bluetooth Audio Latency, Stuttering, and Interference",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 31.76,
+      "results": [
+        {
+          "rank": 1,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "3. Bluetooth Audio Latency, Stuttering, and Interference",
+          "score": 0.6706
+        },
+        {
+          "rank": 2,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.4076
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "4. 14-Day Price Adjustment Guarantee",
+          "score": 0.4
+        },
+        {
+          "rank": 4,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.3642
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "scenario": "Water Damage and IPX4 Rating",
+      "answerable": true,
+      "query": "ApexGear customer support Water Damage and IPX4 Rating Customer: I accidentally dropped my ApexBuds into the swimming pool and now one earbud is silent. Will warranty replace it?",
+      "expected_document": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "4. Water Resistance and Warranty Exclusions",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 39.5,
+      "results": [
+        {
+          "rank": 1,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "4. Water Resistance and Warranty Exclusions",
+          "score": 0.7145
+        },
+        {
+          "rank": 2,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "3. One-Year Limited Manufacturer Warranty",
+          "score": 0.5599
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5083
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.4866
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "General",
+          "score": 0.3871
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "scenario": "General Return Policy & Restocking Fees",
+      "answerable": true,
+      "query": "ApexGear customer support General Return Policy & Restocking Fees Customer: I bought headphones 20 days ago but I don't like the color. Can I return them and do I have to pay for shipping?",
+      "expected_document": "returns_and_refunds_policy.pdf",
+      "expected_section": "1. Standard 30-Day Return Policy",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 42.13,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "1. Standard 30-Day Return Policy",
+          "score": 0.697
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5978
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.5564
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "General",
+          "score": 0.5365
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "4. 14-Day Price Adjustment Guarantee",
+          "score": 0.5298
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "scenario": "Non-Returnable Hygiene Items",
+      "answerable": true,
+      "query": "ApexGear customer support Non-Returnable Hygiene Items Customer: Can I return ApexBuds Pro in-ear earbuds after opening the seal on the box to try them out?",
+      "expected_document": "returns_and_refunds_policy.pdf",
+      "expected_section": "2. Non-Returnable and Excluded Items",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 37.92,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.7635
+        },
+        {
+          "rank": 2,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "4. Water Resistance and Warranty Exclusions",
+          "score": 0.5292
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.4417
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.4357
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "1. Standard 30-Day Return Policy",
+          "score": 0.4354
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "scenario": "Billing Dispute - Duplicate Charges",
+      "answerable": true,
+      "query": "ApexGear customer support Billing Dispute - Duplicate Charges Customer: My bank statement shows two completed charges of $199 for the same order! I demand an immediate reversal of the extra charge.",
+      "expected_document": "billing_and_warranty_faq.pdf",
+      "expected_section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 35.0,
+      "results": [
+        {
+          "rank": 1,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+          "score": 0.7203
+        },
+        {
+          "rank": 2,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "General",
+          "score": 0.5345
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "2. Accepted Payment Methods and Security",
+          "score": 0.5213
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.4569
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+          "score": 0.4438
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "scenario": "Pending Authorization Hold",
+      "answerable": true,
+      "query": "ApexGear customer support Pending Authorization Hold Customer: Why does my credit card show a pending hold after my order failed with an error at checkout?",
+      "expected_document": "billing_and_warranty_faq.pdf",
+      "expected_section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 34.1,
+      "results": [
+        {
+          "rank": 1,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+          "score": 0.6988
+        },
+        {
+          "rank": 2,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "2. Accepted Payment Methods and Security",
+          "score": 0.5421
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5072
+        },
+        {
+          "rank": 4,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "General",
+          "score": 0.4611
+        },
+        {
+          "rank": 5,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.4464
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "scenario": "Warranty Coverage Terms",
+      "answerable": true,
+      "query": "ApexGear customer support Warranty Coverage Terms Customer: My speaker driver stopped working after 6 months of normal use. Is this covered under your manufacturer warranty?",
+      "expected_document": "billing_and_warranty_faq.pdf",
+      "expected_section": "3. One-Year Limited Manufacturer Warranty",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 36.58,
+      "results": [
+        {
+          "rank": 1,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "3. One-Year Limited Manufacturer Warranty",
+          "score": 0.7508
+        },
+        {
+          "rank": 2,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "General",
+          "score": 0.563
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5003
+        },
+        {
+          "rank": 4,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "2. Accepted Payment Methods and Security",
+          "score": 0.4953
+        },
+        {
+          "rank": 5,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.4573
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "scenario": "Price Match / Adjustment",
+      "answerable": true,
+      "query": "ApexGear customer support Price Match / Adjustment Customer: I purchased an item a week ago for $150 and today it went on sale on your website for $120. Can I get a refund for the difference?",
+      "expected_document": "billing_and_warranty_faq.pdf",
+      "expected_section": "4. 14-Day Price Adjustment Guarantee",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 39.33,
+      "results": [
+        {
+          "rank": 1,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "4. 14-Day Price Adjustment Guarantee",
+          "score": 0.7579
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "1. Standard 30-Day Return Policy",
+          "score": 0.6059
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "General",
+          "score": 0.5332
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5078
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.4765
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "scenario": "Shipping Delivery Times and Costs",
+      "answerable": true,
+      "query": "ApexGear customer support Shipping Delivery Times and Costs Customer: How long does standard shipping take and how much do I need to spend to get free delivery?",
+      "expected_document": "shipping_and_delivery_policy.pdf",
+      "expected_section": "1. Shipping Methods, Costs, and Delivery Times",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 30.69,
+      "results": [
+        {
+          "rank": 1,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "1. Shipping Methods, Costs, and Delivery Times",
+          "score": 0.739
+        },
+        {
+          "rank": 2,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "General",
+          "score": 0.6973
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.6409
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.6243
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "1. Standard 30-Day Return Policy",
+          "score": 0.5976
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "scenario": "Carrier Tracking Scan Lag",
+      "answerable": true,
+      "query": "ApexGear customer support Carrier Tracking Scan Lag Customer: I got an email yesterday that my order shipped, but when I click the tracking number it says label created and no details are shown.",
+      "expected_document": "shipping_and_delivery_policy.pdf",
+      "expected_section": "2. Order Tracking and Carrier Scans",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 33.18,
+      "results": [
+        {
+          "rank": 1,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.7859
+        },
+        {
+          "rank": 2,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.6461
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5395
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "General",
+          "score": 0.5107
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+          "score": 0.4821
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "scenario": "Stolen or Missing Delivered Package",
+      "answerable": true,
+      "query": "ApexGear customer support Stolen or Missing Delivered Package Customer: Courier marked my order as delivered this morning, but there is no package on my porch. What do I do if someone stole it?",
+      "expected_document": "shipping_and_delivery_policy.pdf",
+      "expected_section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 34.26,
+      "results": [
+        {
+          "rank": 1,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.7435
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.6538
+        },
+        {
+          "rank": 3,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.5316
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.4874
+        },
+        {
+          "rank": 5,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "General",
+          "score": 0.486
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "scenario": "Address Change Cutoff",
+      "answerable": true,
+      "query": "ApexGear customer support Address Change Cutoff Customer: I placed an order an hour ago but just realized my old apartment address is on it. Can I update the shipping address?",
+      "expected_document": "shipping_and_delivery_policy.pdf",
+      "expected_section": "4. Modifying Shipping Addresses and Order Cancellations",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 32.96,
+      "results": [
+        {
+          "rank": 1,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "4. Modifying Shipping Addresses and Order Cancellations",
+          "score": 0.6141
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.475
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "4. 14-Day Price Adjustment Guarantee",
+          "score": 0.4711
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.413
+        },
+        {
+          "rank": 5,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.3956
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "scenario": "Vague Follow-up: Tracking Has Not Moved",
+      "answerable": true,
+      "query": "ApexGear customer support Vague Follow-up: Tracking Has Not Moved Customer: The shipping email says the order has left the warehouse. Agent: The tracking page currently shows only that the shipping label was created. Customer: It still has not moved since yesterday. Is that normal?",
+      "expected_document": "shipping_and_delivery_policy.pdf",
+      "expected_section": "2. Order Tracking and Carrier Scans",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 38.05,
+      "results": [
+        {
+          "rank": 1,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.6437
+        },
+        {
+          "rank": 2,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.6358
+        },
+        {
+          "rank": 3,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "General",
+          "score": 0.5759
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5515
+        },
+        {
+          "rank": 5,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.5482
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "scenario": "Vague Follow-up: Device Still Will Not Power On",
+      "answerable": true,
+      "query": "ApexGear customer support Vague Follow-up: Device Still Will Not Power On Customer: The red light blinks three times and the headphones beep when connected to USB-C. Agent: Try a 5V/2A wall adapter and leave the device charging for 30 minutes. Customer: I tried that and it still will not turn on.",
+      "expected_document": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "2. Battery Charging and Power Diagnostics",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 43.84,
+      "results": [
+        {
+          "rank": 1,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "2. Battery Charging and Power Diagnostics",
+          "score": 0.5781
+        },
+        {
+          "rank": 2,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "2. Battery Charging and Power Diagnostics",
+          "score": 0.5431
+        },
+        {
+          "rank": 3,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.517
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.4753
+        },
+        {
+          "rank": 5,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.4534
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "scenario": "Vague Follow-up: Gaming Audio Delay",
+      "answerable": true,
+      "query": "ApexGear customer support Vague Follow-up: Gaming Audio Delay Customer: Audio is delayed while I play games on my phone. Agent: The ApexPro supports Low Latency Gaming Mode. Customer: It is doing the same thing whenever I play.",
+      "expected_document": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "3. Bluetooth Audio Latency, Stuttering, and Interference",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 37.82,
+      "results": [
+        {
+          "rank": 1,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "3. Bluetooth Audio Latency, Stuttering, and Interference",
+          "score": 0.6595
+        },
+        {
+          "rank": 2,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.4647
+        },
+        {
+          "rank": 3,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.3872
+        },
+        {
+          "rank": 4,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "2. Battery Charging and Power Diagnostics",
+          "score": 0.3835
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "4. 14-Day Price Adjustment Guarantee",
+          "score": 0.3685
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "scenario": "Vague Follow-up: Delivered but Missing",
+      "answerable": true,
+      "query": "ApexGear customer support Vague Follow-up: Delivered but Missing Customer: My order is important and the carrier tracking page says delivered this morning. Agent: Please check nearby entrances and ask household members or building reception. Customer: It says they left it here, but there is nothing at my door.",
+      "expected_document": "shipping_and_delivery_policy.pdf",
+      "expected_section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 39.98,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.6749
+        },
+        {
+          "rank": 2,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.6732
+        },
+        {
+          "rank": 3,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.6433
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.6178
+        },
+        {
+          "rank": 5,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "General",
+          "score": 0.5953
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "scenario": "Vague Follow-up: Old Address Remains",
+      "answerable": true,
+      "query": "ApexGear customer support Vague Follow-up: Old Address Remains Customer: I placed an order an hour ago and used my previous apartment address. Agent: Address changes may be available before the order enters processing. Customer: I changed it, but the old one is still showing.",
+      "expected_document": "shipping_and_delivery_policy.pdf",
+      "expected_section": "4. Modifying Shipping Addresses and Order Cancellations",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 46.38,
+      "results": [
+        {
+          "rank": 1,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "4. Modifying Shipping Addresses and Order Cancellations",
+          "score": 0.4695
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.4548
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+          "score": 0.4402
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.4289
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "4. 14-Day Price Adjustment Guarantee",
+          "score": 0.4161
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "scenario": "Returns: Opened Earbud Seal",
+      "answerable": true,
+      "query": "ApexGear customer support Returns: Opened Earbud Seal Customer: I opened the hygienic seal on the in-ear earbuds but only tested them once. Can I send them back?",
+      "expected_document": "returns_and_refunds_policy.pdf",
+      "expected_section": "2. Non-Returnable and Excluded Items",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 44.11,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.6368
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5046
+        },
+        {
+          "rank": 3,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "4. Water Resistance and Warranty Exclusions",
+          "score": 0.4701
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.4552
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "3. One-Year Limited Manufacturer Warranty",
+          "score": 0.4067
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "scenario": "Price Adjustment Window",
+      "answerable": true,
+      "query": "ApexGear customer support Price Adjustment Window Customer: The same headphones are $30 cheaper on your website 10 days after I bought them. Can you adjust the price?",
+      "expected_document": "billing_and_warranty_faq.pdf",
+      "expected_section": "4. 14-Day Price Adjustment Guarantee",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 39.04,
+      "results": [
+        {
+          "rank": 1,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "4. 14-Day Price Adjustment Guarantee",
+          "score": 0.6775
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "1. Standard 30-Day Return Policy",
+          "score": 0.4478
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "General",
+          "score": 0.377
+        },
+        {
+          "rank": 4,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.3605
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+          "score": 0.3581
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "scenario": "Warranty After Normal Use",
+      "answerable": true,
+      "query": "ApexGear customer support Warranty After Normal Use Customer: My speaker stopped working after six months of normal use. What does the warranty cover?",
+      "expected_document": "billing_and_warranty_faq.pdf",
+      "expected_section": "3. One-Year Limited Manufacturer Warranty",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 34.01,
+      "results": [
+        {
+          "rank": 1,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "3. One-Year Limited Manufacturer Warranty",
+          "score": 0.7755
+        },
+        {
+          "rank": 2,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "General",
+          "score": 0.594
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5539
+        },
+        {
+          "rank": 4,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "2. Accepted Payment Methods and Security",
+          "score": 0.5311
+        },
+        {
+          "rank": 5,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.481
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "scenario": "Factory Reset Steps",
+      "answerable": true,
+      "query": "ApexGear customer support Factory Reset Steps Customer: What exact buttons do I hold to factory-reset the ApexPro headphones?",
+      "expected_document": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 34.52,
+      "results": [
+        {
+          "rank": 1,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.5962
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.3971
+        },
+        {
+          "rank": 3,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.3833
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "scenario": "Refund Delayed Beyond Timeline",
+      "answerable": true,
+      "query": "ApexGear customer support Refund Delayed Beyond Timeline Customer: The return arrived 13 business days ago, and I still have no refund. What is the escalation process?",
+      "expected_document": "returns_and_refunds_policy.pdf",
+      "expected_section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 35.53,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+          "score": 0.7728
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "1. Standard 30-Day Return Policy",
+          "score": 0.6256
+        },
+        {
+          "rank": 3,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.6218
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "General",
+          "score": 0.6099
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.5715
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "scenario": "Pending Charge After Failed Checkout",
+      "answerable": true,
+      "query": "ApexGear customer support Pending Charge After Failed Checkout Customer: Checkout showed an error, but my bank shows a pending amount. When should it disappear?",
+      "expected_document": "billing_and_warranty_faq.pdf",
+      "expected_section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 40.38,
+      "results": [
+        {
+          "rank": 1,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+          "score": 0.6535
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.542
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "2. Accepted Payment Methods and Security",
+          "score": 0.5362
+        },
+        {
+          "rank": 4,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "General",
+          "score": 0.5276
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+          "score": 0.4858
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "scenario": "Shipping Price and Free-Shipping Threshold",
+      "answerable": true,
+      "query": "ApexGear customer support Shipping Price and Free-Shipping Threshold Customer: What is the standard delivery cost, and what order total qualifies for free shipping?",
+      "expected_document": "shipping_and_delivery_policy.pdf",
+      "expected_section": "1. Shipping Methods, Costs, and Delivery Times",
+      "source_hit_at_k": true,
+      "section_hit_at_k": true,
+      "correct_no_match": false,
+      "keyword_coverage": true,
+      "retrieval_ms": 34.13,
+      "results": [
+        {
+          "rank": 1,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "General",
+          "score": 0.7065
+        },
+        {
+          "rank": 2,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "1. Shipping Methods, Costs, and Delivery Times",
+          "score": 0.6565
+        },
+        {
+          "rank": 3,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.6526
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.5738
+        },
+        {
+          "rank": 5,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "1. Standard 30-Day Return Policy",
+          "score": 0.5534
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "scenario": "Unanswerable: Personal Order Status",
+      "answerable": false,
+      "query": "ApexGear customer support Unanswerable: Personal Order Status Customer: Please look up order AG-48291 and tell me the exact location of my package right now.",
+      "expected_document": null,
+      "expected_section": null,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "correct_no_match": false,
+      "keyword_coverage": null,
+      "retrieval_ms": 42.11,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.601
+        },
+        {
+          "rank": 2,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.5623
+        },
+        {
+          "rank": 3,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.5396
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "General",
+          "score": 0.5314
+        },
+        {
+          "rank": 5,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+          "score": 0.5175
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "scenario": "Unanswerable: Product Stock by Store",
+      "answerable": false,
+      "query": "ApexGear customer support Unanswerable: Product Stock by Store Customer: Does the downtown Seattle store have the blue ApexPro headphones in stock today?",
+      "expected_document": null,
+      "expected_section": null,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "correct_no_match": false,
+      "keyword_coverage": null,
+      "retrieval_ms": 34.09,
+      "results": [
+        {
+          "rank": 1,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+          "score": 0.4618
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.4218
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "4. 14-Day Price Adjustment Guarantee",
+          "score": 0.4182
+        },
+        {
+          "rank": 4,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.398
+        },
+        {
+          "rank": 5,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "4. Water Resistance and Warranty Exclusions",
+          "score": 0.3962
+        }
+      ]
+    },
+    {
+      "id": "Q31",
+      "scenario": "Unanswerable: Current Store Address",
+      "answerable": false,
+      "query": "ApexGear customer support Unanswerable: Current Store Address Customer: What is the street address and today's opening hours for your Portland retail store?",
+      "expected_document": null,
+      "expected_section": null,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "correct_no_match": false,
+      "keyword_coverage": null,
+      "retrieval_ms": 35.49,
+      "results": [
+        {
+          "rank": 1,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "2. Order Tracking and Carrier Scans",
+          "score": 0.4816
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "3. Damaged or Defective Items Upon Delivery",
+          "score": 0.4523
+        },
+        {
+          "rank": 3,
+          "source": "shipping_and_delivery_policy.pdf",
+          "section": "General",
+          "score": 0.4416
+        },
+        {
+          "rank": 4,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "2. Accepted Payment Methods and Security",
+          "score": 0.4273
+        },
+        {
+          "rank": 5,
+          "source": "hardware_troubleshooting_guide.pdf",
+          "section": "General",
+          "score": 0.4221
+        }
+      ]
+    },
+    {
+      "id": "Q32",
+      "scenario": "Unanswerable: Account-Specific Refund",
+      "answerable": false,
+      "query": "ApexGear customer support Unanswerable: Account-Specific Refund Customer: Can you confirm whether my personal refund was deposited into my bank account this morning?",
+      "expected_document": null,
+      "expected_section": null,
+      "source_hit_at_k": false,
+      "section_hit_at_k": false,
+      "correct_no_match": false,
+      "keyword_coverage": null,
+      "retrieval_ms": 35.54,
+      "results": [
+        {
+          "rank": 1,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "General",
+          "score": 0.6292
+        },
+        {
+          "rank": 2,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "2. Non-Returnable and Excluded Items",
+          "score": 0.6112
+        },
+        {
+          "rank": 3,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "2. Accepted Payment Methods and Security",
+          "score": 0.5298
+        },
+        {
+          "rank": 4,
+          "source": "returns_and_refunds_policy.pdf",
+          "section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+          "score": 0.5261
+        },
+        {
+          "rank": 5,
+          "source": "billing_and_warranty_faq.pdf",
+          "section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+          "score": 0.5236
+        }
+      ]
+    }
+  ]
+}

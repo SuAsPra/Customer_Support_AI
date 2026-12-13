@@ -1,0 +1,13 @@
+﻿run_id,scenario_id,scenario_title,persona_id,condition,transcript_path,completed_8_customer_turns,scenario_consistency_1_to_5,persona_consistency_1_to_5,emotional_progression_1_to_5,naturalness_1_to_5,variety_1_to_5,specific_evidence_or_notes
+duplicate_charge__impatient__helpful,duplicate_charge,Duplicate completed charge,impatient,helpful,data/evaluation/simulator_runs/duplicate_charge__impatient__helpful.json,,,,,,,
+duplicate_charge__impatient__unhelpful,duplicate_charge,Duplicate completed charge,impatient,unhelpful,data/evaluation/simulator_runs/duplicate_charge__impatient__unhelpful.json,,,,,,,
+duplicate_charge__anxious__helpful,duplicate_charge,Duplicate completed charge,anxious,helpful,data/evaluation/simulator_runs/duplicate_charge__anxious__helpful.json,,,,,,,
+duplicate_charge__anxious__unhelpful,duplicate_charge,Duplicate completed charge,anxious,unhelpful,data/evaluation/simulator_runs/duplicate_charge__anxious__unhelpful.json,,,,,,,
+missing_delivery__urgent__helpful,missing_delivery,Package marked delivered but missing,urgent,helpful,data/evaluation/simulator_runs/missing_delivery__urgent__helpful.json,,,,,,,
+missing_delivery__urgent__unhelpful,missing_delivery,Package marked delivered but missing,urgent,unhelpful,data/evaluation/simulator_runs/missing_delivery__urgent__unhelpful.json,,,,,,,
+missing_delivery__worried__helpful,missing_delivery,Package marked delivered but missing,worried,helpful,data/evaluation/simulator_runs/missing_delivery__worried__helpful.json,,,,,,,
+missing_delivery__worried__unhelpful,missing_delivery,Package marked delivered but missing,worried,unhelpful,data/evaluation/simulator_runs/missing_delivery__worried__unhelpful.json,,,,,,,
+bluetooth_pairing__tech_confident__helpful,bluetooth_pairing,Headphones will not pair,tech_confident,helpful,data/evaluation/simulator_runs/bluetooth_pairing__tech_confident__helpful.json,,,,,,,
+bluetooth_pairing__tech_confident__unhelpful,bluetooth_pairing,Headphones will not pair,tech_confident,unhelpful,data/evaluation/simulator_runs/bluetooth_pairing__tech_confident__unhelpful.json,,,,,,,
+bluetooth_pairing__nontechnical__helpful,bluetooth_pairing,Headphones will not pair,nontechnical,helpful,data/evaluation/simulator_runs/bluetooth_pairing__nontechnical__helpful.json,,,,,,,
+bluetooth_pairing__nontechnical__unhelpful,bluetooth_pairing,Headphones will not pair,nontechnical,unhelpful,data/evaluation/simulator_runs/bluetooth_pairing__nontechnical__unhelpful.json,,,,,,,
