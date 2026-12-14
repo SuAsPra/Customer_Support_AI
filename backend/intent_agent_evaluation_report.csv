@@ -1,0 +1,31 @@
+case,message,expected_intent,predicted_intent,intent_correct,expected_sentiment,predicted_sentiment,sentiment_correct,expected_emotion,predicted_emotion,emotion_correct,expected_urgency,predicted_urgency,urgency_correct
+1,I want to know where my order ORD-1042 is right now.,order_tracking,order_tracking,True,neutral,neutral,True,confused,neutral,False,low,low,True
+2,Please share the tracking status for my package.,order_tracking,order_tracking,True,neutral,neutral,True,neutral,neutral,True,low,low,True
+3,Has my order been shipped yet? I need an update.,order_tracking,order_tracking,True,neutral,neutral,True,worried,neutral,False,medium,low,False
+4,My delivery is three days late and nobody has informed me.,delayed_delivery,delayed_delivery,True,negative,negative,True,frustrated,frustrated,True,high,medium,False
+5,"The package was supposed to arrive yesterday, but it still hasn't come.",delayed_delivery,delayed_delivery,True,negative,negative,True,disappointed,worried,False,medium,medium,True
+6,This delay is unacceptable. I have waited long enough!,delayed_delivery,delayed_delivery,True,negative,negative,True,angry,frustrated,False,high,medium,False
+7,Cancel my order ORD-2088 immediately.,cancellation,cancellation,True,neutral,neutral,True,neutral,neutral,True,medium,medium,True
+8,I changed my mind and no longer want this item. Please cancel it.,cancellation,cancellation,True,neutral,neutral,True,neutral,neutral,True,low,low,True
+9,Stop the shipment and cancel my purchase right away.,cancellation,cancellation,True,negative,negative,True,frustrated,frustrated,True,high,medium,False
+10,I returned the item last week. When will I receive my money back?,refund,refund,True,neutral,neutral,True,worried,neutral,False,medium,medium,True
+11,My refund has not arrived even after ten business days.,refund,refund,True,negative,negative,True,frustrated,worried,False,high,medium,False
+12,I need my payment refunded immediately. This is taking too long!,refund,refund,True,negative,negative,True,angry,frustrated,False,high,medium,False
+13,The shoes are too small. How can I exchange or return them?,return,return,True,neutral,neutral,True,confused,neutral,False,low,low,True
+14,I would like to return this product because it doesn't fit.,return,return,True,neutral,neutral,True,neutral,neutral,True,low,low,True
+15,Please arrange a return pickup for the item I received.,return,return,True,neutral,neutral,True,neutral,neutral,True,medium,low,False
+16,The phone screen arrived cracked and damaged.,damaged_product,damaged_product,True,negative,negative,True,disappointed,disappointed,True,high,medium,False
+17,My product is broken straight out of the box. I am very upset.,damaged_product,damaged_product,True,negative,negative,True,angry,angry,True,high,medium,False
+18,The box was crushed and the item inside is damaged.,damaged_product,damaged_product,True,negative,negative,True,frustrated,disappointed,False,high,medium,False
+19,"My card was charged, but the payment page showed a failure.",payment_issue,payment_issue,True,negative,negative,True,worried,worried,True,high,medium,False
+20,I was charged twice for the same order. Please check this.,payment_issue,payment_issue,True,negative,negative,True,frustrated,worried,False,high,medium,False
+21,Why is my UPI payment not going through?,payment_issue,payment_issue,True,neutral,negative,False,confused,frustrated,False,medium,medium,True
+22,Does this laptop come with a one-year warranty?,product_information,product_information,True,neutral,neutral,True,neutral,neutral,True,low,low,True
+23,Can you tell me whether this shirt is available in medium?,product_information,product_information,True,neutral,neutral,True,neutral,neutral,True,low,low,True
+24,What are the main features of this washing machine?,product_information,product_information,True,neutral,neutral,True,neutral,neutral,True,low,low,True
+25,I am extremely disappointed with the support I received today.,complaint,complaint,True,negative,negative,True,disappointed,disappointed,True,high,low,False
+26,Your service is terrible. Nobody is helping me resolve this!,complaint,complaint,True,negative,negative,True,angry,frustrated,False,high,low,False
+27,I have contacted support repeatedly and still have no solution.,complaint,other,False,negative,negative,True,frustrated,frustrated,True,high,medium,False
+28,What are your customer support working hours?,general_inquiry,general_inquiry,True,neutral,neutral,True,neutral,neutral,True,low,low,True
+29,How can I change the email address on my ShopEase account?,general_inquiry,general_inquiry,True,neutral,neutral,True,confused,neutral,False,low,low,True
+30,Where can I find the terms and conditions for using ShopEase?,general_inquiry,general_inquiry,True,neutral,neutral,True,neutral,neutral,True,low,low,True
