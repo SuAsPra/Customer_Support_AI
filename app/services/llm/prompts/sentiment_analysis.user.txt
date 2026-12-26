@@ -1,0 +1,9 @@
+INPUT CONTEXT:
+- Product Context: {product_context}
+- Previous Frustration Level: {previous_frustration_level}
+- Customer Message: {customer_message}
+
+CONVERSATION HISTORY:
+{conversation_history}
+
+Analyze sentiment, emotional state, frustration level, and satisfaction trend as valid JSON.

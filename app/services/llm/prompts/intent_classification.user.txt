@@ -1,0 +1,8 @@
+INPUT CONTEXT:
+- Product Context: {product_context}
+- Customer Message: {customer_message}
+
+CONVERSATION HISTORY:
+{conversation_history}
+
+Classify the customer's primary intent as valid JSON matching the exact schema.

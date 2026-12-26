@@ -1,0 +1,11 @@
+INPUT CONTEXT:
+- Product Context: {product_context}
+- Latest Customer Message: {customer_message}
+
+INTENT & SENTIMENT METRICS:
+{intent_sentiment_summary}
+
+CONVERSATION HISTORY:
+{conversation_history}
+
+Evaluate escalation risk as valid JSON matching the exact schema.

@@ -1,4 +1,4 @@
-# Decision Log — Milestone 1
+# Decision Log — Milestones 1–2
 
 | Date | Decision | Options considered | Chosen | Rationale |
 |---|---|---|---|---|
@@ -13,3 +13,8 @@
 | 2026-11-12 | Sample domain | E-commerce, telecom, banking, SaaS | E-commerce (ShopNest, fictional) | Clear common scenarios (delivery, returns, billing) and easy to author realistic policies/FAQs. |
 | 2026-11-12 | UI in Milestone 1 | Build React/Streamlit now vs API-first | API-first, UI deferred to Milestone 3 | Spec focuses M1 on design, session config, and RAG pipeline; FastAPI docs serve as demo interface. |
 | 2026-11-12 | Transcript format (Replay) | Plain text, JSON | JSON list of `{sender,text}` (also accept simple line format) | Unambiguous parsing and extensible; easy to validate. |
+| 2026-12-12 | Prompt storage for Milestone 2 | Inline Python strings, separate prompt files | Ten UTF-8 files (system/user for five templates), loaded by `PromptManager` | Makes prompt wording reviewable/versionable independently. SHA-256 regression tests verify the extraction preserved each original template string. |
+| 2026-12-12 | Recommendation evaluation isolation | Reuse project DB/vector store, isolated stores | Temporary SQLite and ChromaDB directories per run | Prevents benchmark ingestion from changing the developer's local application data; temporary stores are removed after evaluation. |
+| 2026-12-12 | Recommendation acceptance benchmark | Specific questions only, include no-evidence cases | Retain all 31 existing specific queries and add five vague plus five unanswerable cases | Tests both source retrieval and false-positive evidence behavior. The 3 observed no-evidence false positives remain recorded rather than relabelled to improve scores. |
+| 2026-12-12 | Sentiment benchmark ground truth | Model-authored labels, human-reviewed labels | Require a human-reviewed label for every candidate before scoring | Model predictions cannot serve as their own ground truth. Until a teammate is identified and labels are validated, report predictions only and withhold classification metrics. |
+| 2026-12-12 | Long-context live demo operating limits | Default 1,024 output tokens/30-second timeout, process-only adjusted budget | 2,048 output tokens, 90-second timeout, and 60-second gaps between turns for the demo runner | A prior live attempt hit Groq's token-per-minute limit and another exhausted the 1,024-token JSON budget. Overrides are limited to the runner process; `.env` and application defaults remain unchanged. |

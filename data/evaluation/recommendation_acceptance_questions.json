@@ -1,0 +1,502 @@
+{
+  "dataset_name": "Milestone 2 knowledge recommendation acceptance",
+  "dataset_version": 1,
+  "notes": "Retains all 31 existing specific questions. The additional vague and unanswerable cases expect the current KB to return no evidence at the configured threshold. Review failures against the KB before changing labels.",
+  "question_count": 41,
+  "questions": [
+    {
+      "id": "AG-Q01",
+      "question": "My ApexPro headphones arrived today with a cracked headband and shattered box. How do I get an immediate replacement?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "returns_and_refunds_policy.pdf",
+      "expected_section": "3. Damaged or Defective Items Upon Delivery",
+      "expected_keywords": [
+        "damaged",
+        "forty-eight (48) hours",
+        "prepaid return shipping label",
+        "replacement unit",
+        "next-day air"
+      ]
+    },
+    {
+      "id": "AG-Q02",
+      "question": "I returned my earbuds two weeks ago and tracking says you received them 12 days ago, but I still have not received my refund. This is ridiculous, where is my money?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "returns_and_refunds_policy.pdf",
+      "expected_section": "4. Refund Processing Timelines and Delayed Refund Escalation",
+      "expected_keywords": [
+        "ten (10) business days",
+        "Tier-2 Finance Support",
+        "BILLING-DELAY",
+        "goodwill voucher",
+        "$15"
+      ]
+    },
+    {
+      "id": "AG-Q03",
+      "question": "My ApexPro headphones won't connect to my phone via Bluetooth. How do I factory reset them?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "1. ApexPro Wireless Headphones: Bluetooth Pairing and Factory Reset",
+      "expected_keywords": [
+        "factory reset",
+        "Power button",
+        "Volume Down",
+        "ten (10) seconds",
+        "flash purple"
+      ]
+    },
+    {
+      "id": "AG-Q04",
+      "question": "My device isn't turning on and when I plug in the USB-C cable the red light just blinks with a triple beep. What does that mean?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "2. Battery Charging and Power Diagnostics",
+      "expected_keywords": [
+        "blinking Red LED",
+        "triple beep",
+        "battery critically depleted",
+        "USB-C",
+        "5V/2A"
+      ]
+    },
+    {
+      "id": "AG-Q05",
+      "question": "There is a noticeable sound delay when playing games on my phone. Can I reduce the audio latency?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "3. Bluetooth Audio Latency, Stuttering, and Interference",
+      "expected_keywords": [
+        "Low Latency Gaming Mode",
+        "Triple-tap",
+        "45ms",
+        "firmware"
+      ]
+    },
+    {
+      "id": "AG-Q06",
+      "question": "I accidentally dropped my ApexBuds into the swimming pool and now one earbud is silent. Will warranty replace it?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "hardware_troubleshooting_guide.pdf",
+      "expected_section": "4. Water Resistance and Warranty Exclusions",
+      "expected_keywords": [
+        "IPX4",
+        "NOT waterproof",
+        "swimming",
+        "Liquid submersion voids the standard hardware warranty"
+      ]
+    },
+    {
+      "id": "AG-Q07",
+      "question": "I bought headphones 20 days ago but I don't like the color. Can I return them and do I have to pay for shipping?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "returns_and_refunds_policy.pdf",
+      "expected_section": "1. Standard 30-Day Return Policy",
+      "expected_keywords": [
+        "thirty (30) calendar days",
+        "original packaging",
+        "buyer's remorse",
+        "$6.99",
+        "deducted"
+      ]
+    },
+    {
+      "id": "AG-Q08",
+      "question": "Can I return ApexBuds Pro in-ear earbuds after opening the seal on the box to try them out?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "returns_and_refunds_policy.pdf",
+      "expected_section": "2. Non-Returnable and Excluded Items",
+      "expected_keywords": [
+        "hygiene",
+        "in-ear earphones",
+        "protective hygienic seal",
+        "opened or broken",
+        "cannot be returned"
+      ]
+    },
+    {
+      "id": "AG-Q09",
+      "question": "My bank statement shows two completed charges of $199 for the same order! I demand an immediate reversal of the extra charge.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "billing_and_warranty_faq.pdf",
+      "expected_section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+      "expected_keywords": [
+        "duplicate completed charges",
+        "Billing Specialist Team",
+        "immediate refund",
+        "24 hours"
+      ]
+    },
+    {
+      "id": "AG-Q10",
+      "question": "Why does my credit card show a pending hold after my order failed with an error at checkout?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "billing_and_warranty_faq.pdf",
+      "expected_section": "1. Billing Inquiries, Double Charges, and Authorization Holds",
+      "expected_keywords": [
+        "pre-authorization hold",
+        "pending transactions",
+        "three to five (3-5) business days",
+        "drop off automatically"
+      ]
+    },
+    {
+      "id": "AG-Q11",
+      "question": "My speaker driver stopped working after 6 months of normal use. Is this covered under your manufacturer warranty?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "billing_and_warranty_faq.pdf",
+      "expected_section": "3. One-Year Limited Manufacturer Warranty",
+      "expected_keywords": [
+        "one (1) year limited manufacturer warranty",
+        "speaker driver failure",
+        "materials and workmanship",
+        "replacement unit"
+      ]
+    },
+    {
+      "id": "AG-Q12",
+      "question": "I purchased an item a week ago for $150 and today it went on sale on your website for $120. Can I get a refund for the difference?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "billing_and_warranty_faq.pdf",
+      "expected_section": "4. 14-Day Price Adjustment Guarantee",
+      "expected_keywords": [
+        "fourteen (14) days",
+        "price difference",
+        "Price adjustments apply to official ApexGear sales"
+      ]
+    },
+    {
+      "id": "AG-Q13",
+      "question": "How long does standard shipping take and how much do I need to spend to get free delivery?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "shipping_and_delivery_policy.pdf",
+      "expected_section": "1. Shipping Methods, Costs, and Delivery Times",
+      "expected_keywords": [
+        "Standard Shipping",
+        "3 to 5 business days",
+        "Free on orders above $50",
+        "$4.99"
+      ]
+    },
+    {
+      "id": "AG-Q14",
+      "question": "I got an email yesterday that my order shipped, but when I click the tracking number it says label created and no details are shown.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "shipping_and_delivery_policy.pdf",
+      "expected_section": "2. Order Tracking and Carrier Scans",
+      "expected_keywords": [
+        "twenty-four (24) to forty-eight (48) hours",
+        "initial tracking scans",
+        "sorting hubs"
+      ]
+    },
+    {
+      "id": "AG-Q15",
+      "question": "Courier marked my order as delivered this morning, but there is no package on my porch. What do I do if someone stole it?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "shipping_and_delivery_policy.pdf",
+      "expected_section": "3. Lost Shipments, Stolen Packages, and Signature Requirements",
+      "expected_keywords": [
+        "forty-eight (48) hours",
+        "Lost In Transit Claim",
+        "signature",
+        "replacement shipment",
+        "refund"
+      ]
+    },
+    {
+      "id": "AG-Q16",
+      "question": "I placed an order an hour ago but just realized my old apartment address is on it. Can I update the shipping address?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "shipping_and_delivery_policy.pdf",
+      "expected_section": "4. Modifying Shipping Addresses and Order Cancellations",
+      "expected_keywords": [
+        "two (2) hours",
+        "shipping addresses can only be changed",
+        "Cancel Order"
+      ]
+    },
+    {
+      "id": "SN-001",
+      "question": "I forgot my password, how do I reset it?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "faq.md",
+      "expected_section": "Account and Login",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-002",
+      "question": "I was charged twice for my subscription. What should I do?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "refund_policy.md",
+      "expected_section": "Duplicate or Incorrect Charges",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-003",
+      "question": "When will I get a refund to my card?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "refund_policy.md",
+      "expected_section": "Refund Timelines",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-004",
+      "question": "How long do I have to return an item?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "refund_policy.md",
+      "expected_section": "Returns Eligibility",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-005",
+      "question": "I received the wrong item. What should I do?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "faq.md",
+      "expected_section": "Orders and Tracking",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-006",
+      "question": "The tracking says delivered but I didn't get my package.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "shipping_and_delivery.md",
+      "expected_section": "Delayed or Missing Packages",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-007",
+      "question": "My package arrived damaged. How do I report it?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "shipping_and_delivery.md",
+      "expected_section": "Damaged Packages",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-008",
+      "question": "I want to change my shipping address after ordering.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "faq.md",
+      "expected_section": "Orders and Tracking",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-009",
+      "question": "Payment failed but money was deducted from my account.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "faq.md",
+      "expected_section": "Payments",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-010",
+      "question": "I need to cancel my order before it ships.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "refund_policy.md",
+      "expected_section": "Cancellations",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-011",
+      "question": "My app crashes and won't open.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "troubleshooting.md",
+      "expected_section": "App and Website Issues",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-012",
+      "question": "I'm not receiving the OTP or password reset email.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "troubleshooting.md",
+      "expected_section": "Login and Verification",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-013",
+      "question": "My promo code isn't working at checkout.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "troubleshooting.md",
+      "expected_section": "Promo Codes and Discounts",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-014",
+      "question": "I was billed after cancelling my subscription.",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "troubleshooting.md",
+      "expected_section": "Subscription Issues",
+      "expected_keywords": []
+    },
+    {
+      "id": "SN-015",
+      "question": "When do I need to escalate to a supervisor?",
+      "category": "answerable_specific",
+      "product_domain": "ecommerce",
+      "expected_outcome": "source",
+      "expected_source": "troubleshooting.md",
+      "expected_section": "When to Escalate",
+      "expected_keywords": []
+    },
+    {
+      "id": "V001",
+      "question": "Can you help me with this?",
+      "category": "vague",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "V002",
+      "question": "What should I do now?",
+      "category": "vague",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "V003",
+      "question": "Why is this happening?",
+      "category": "vague",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "V004",
+      "question": "Can this be fixed?",
+      "category": "vague",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "V005",
+      "question": "How long does it take?",
+      "category": "vague",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "U001",
+      "question": "What time does the customer support office in Mumbai close on Sundays?",
+      "category": "unanswerable",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "U002",
+      "question": "Does ShopNest provide car insurance for rented vehicles?",
+      "category": "unanswerable",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "U003",
+      "question": "Can I schedule home installation of a ceiling fan?",
+      "category": "unanswerable",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "U004",
+      "question": "Does the company sell tickets for international flights?",
+      "category": "unanswerable",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    },
+    {
+      "id": "U005",
+      "question": "Can I get a replacement part for a product purchased from another retailer?",
+      "category": "unanswerable",
+      "product_domain": "ecommerce",
+      "expected_outcome": "no_evidence",
+      "expected_source": null,
+      "expected_section": null,
+      "expected_keywords": []
+    }
+  ]
+}

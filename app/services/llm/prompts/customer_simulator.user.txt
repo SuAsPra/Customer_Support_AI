@@ -1,0 +1,11 @@
+INPUT CONTEXT:
+- Product Context: {product_context}
+- Customer Scenario: {scenario}
+- Customer Persona: {persona}
+- Emotional Progression: {emotional_progression}
+- Current Turn Number: {turn_number}
+
+PREVIOUS CONVERSATION HISTORY:
+{conversation_history}
+
+Generate the next customer turn as valid JSON matching the exact schema.
