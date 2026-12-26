@@ -25,9 +25,19 @@ class Settings(BaseSettings):
     RETRIEVAL_TOP_K: int = 4
     RETRIEVAL_SIMILARITY_THRESHOLD: float = 0.35
 
-    # LLM Settings (Placeholders for Milestone 2)
-    LLM_PROVIDER: str = "none"
+    # LLM Settings (Milestone 2)
+    LLM_PROVIDER: str = "groq"
     LLM_API_KEY: Optional[str] = None
+    GROQ_API_KEY: Optional[str] = None
+    LLM_MODEL: str = "openai/gpt-oss-120b"
+    LLM_TIMEOUT_SECONDS: float = 30.0
+    LLM_MAX_RETRIES: int = 2
+    LLM_TEMPERATURE: float = 0.7
+    LLM_MAX_TOKENS: int = 1024
+
+    def get_llm_api_key(self) -> Optional[str]:
+        """Returns the configured LLM API key from LLM_API_KEY or GROQ_API_KEY."""
+        return self.LLM_API_KEY or self.GROQ_API_KEY
 
     model_config = SettingsConfigDict(
         env_file=".env",

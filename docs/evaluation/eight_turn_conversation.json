@@ -1,0 +1,1119 @@
+{
+  "run_time_utc": "2026-12-12T15:35:14.907924+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 2048,
+  "timeout_seconds": 90.0,
+  "scenario": "A ShopNest customer returned an unused pair of headphones 12 days ago. Carrier tracking confirms the return was delivered. The customer has not received the refund to their card and wants a status review. Fictional order ID SN-2048. The issue remains unresolved until after customer turn 8; do not invent additional order or policy facts.",
+  "persona": "impatient",
+  "emotional_progression": "Impatient and increasingly frustrated when dismissed or told only to wait; frustration should ease when support acknowledges the delay, takes ownership, and gives a concrete verified next step. The refund is still unresolved through customer turn 8, so keep the conversation ongoing.",
+  "total_elapsed_ms": 475878,
+  "turns": [
+    {
+      "turn_number": 1,
+      "customer_message": "I returned my unused headphones 12 days ago (order SN-2048); the carrier shows it was delivered, but I still haven’t received my refund. I need a status update now.",
+      "simulator_emotion": "frustrated",
+      "simulator_conversation_status": "ongoing",
+      "simulator_latency_ms": 1583,
+      "analysis": {
+        "intent": "Refund request",
+        "sentiment": "Negative",
+        "emotional_state": "Frustrated",
+        "frustration_level": 6.8,
+        "satisfaction_trend": "Stable",
+        "confidence": 0.98,
+        "rationale": "Customer states they returned an item and have not received a refund, asking for a status update on the refund. | The customer reports a delayed refund after returning a product, uses demanding language ('need a status update now'), indicating negative sentiment, frustration, and a moderate‑high frustration level; as this is the first message, trend is stable."
+      },
+      "knowledge_recommendations": {
+        "query_used": "I returned my unused headphones 12 days ago (order SN-2048); the carrier shows it was delivered, but I still haven’t received my refund. I need a status update now.",
+        "recommendations": [
+          {
+            "chunk_id": 2,
+            "document_id": 3,
+            "source": "shipping_and_delivery.md",
+            "section": "Delayed or Missing Packages",
+            "page_number": 1,
+            "content": "[Delayed or Missing Packages]\n- If your order is delayed beyond the estimated delivery date, check tracking for the latest carrier update.\n- If tracking shows **delivered** but you haven't received it: check with household members/neighbors, look around the delivery area, and wait 24 hours as carriers sometimes mark early. If still missing, contact support within 48 hours to start an investigation.\n- If tracking hasn't moved for **48 hours**, we can contact the carrier and offer options (reshipment or refund) based on investigation results.",
+            "relevance_score": 0.4477,
+            "rank": 1
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Orders and Tracking",
+            "page_number": 1,
+            "content": "[Orders and Tracking]\n**Q: Where can I track my order?**\nA: Go to Orders > Select your order > Track Package. Tracking updates within 24 hours of shipment. If tracking hasn't updated for 48 hours after the estimated ship date, contact support.\n\n**Q: Can I change my shipping address after placing an order?**\nA: Address changes are possible only before the order is packed (usually within 1-2 hours). Go to Orders > Modify, or contact support urgently. Once shipped, we cannot reroute packages.\n\n**Q: I received the wrong item.**\nA: We’re sorry. Report it within 7 days via Orders > Report Issue > Wrong Item. We’ll arrange a free return pickup and ship the correct item or issue a refund based on your preference.",
+            "relevance_score": 0.4115,
+            "rank": 2
+          },
+          {
+            "chunk_id": 0,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Returns Eligibility",
+            "page_number": 1,
+            "content": "[Returns Eligibility]\n- Most items can be returned within **30 days** of delivery if unused, in original packaging, and with tags/receipt.\n- **Non-returnable items**: perishable goods, personal care items, gift cards, and final-sale items marked at checkout.\n- Damaged or defective items can be reported within **7 days** of delivery for free return or replacement.",
+            "relevance_score": 0.3995,
+            "rank": 3
+          },
+          {
+            "chunk_id": 3,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Cancellations",
+            "page_number": 1,
+            "content": "[Cancellations]\n- Orders can be cancelled before shipment for a full refund.\n- If already shipped, you may refuse delivery or initiate a return after delivery; refund timing follows the return process.\n- Subscription cancellations stop future billing. Current-period charges follow the subscription terms shown at purchase.",
+            "relevance_score": 0.3828,
+            "rank": 4
+          }
+        ],
+        "total_results": 4,
+        "retrieval_status": "success",
+        "message": "Selected 4 grounded knowledge recommendation(s)."
+      },
+      "coaching": {
+        "suggested_reply": "Hi, I’m sorry to hear you haven’t received your refund yet—I understand how frustrating this can be. I’ve reviewed your return for order SN-2048. Since the carrier shows the package was delivered 12 days ago, we’ll need to confirm that the return was received on our side. Could you please share the tracking number or any proof of delivery you have? I’ll also open an investigation with the carrier to locate the package. Once we verify the return, we’ll process your refund promptly and let you know as soon as it’s completed. Thank you for your patience, and I’ll keep you updated on the progress.",
+        "alternative_replies": [
+          "Hello, I’m sorry for the delay in receiving your refund. Because the carrier indicates the return was delivered, we need to verify that it arrived at our warehouse. Please send us the tracking details or delivery confirmation, and I’ll start an investigation right away. After we confirm receipt, we’ll issue your refund and notify you immediately.",
+          "Hi there, I understand how disappointing it is not to see your refund yet. Since the return shows as delivered, I’ll check with our receiving team and the carrier. Could you provide the tracking number or any delivery proof? I’ll keep you posted and ensure the refund is processed as soon as possible."
+        ],
+        "empathy_score": 9.2,
+        "clarity_score": 9.0,
+        "tone_score": 9.1,
+        "accuracy_score": 9.3,
+        "ownership_score": 9.0,
+        "coaching_feedback": "The reply acknowledges the customer’s frustration, apologizes, and takes ownership by promising to investigate and keep the customer updated. It provides clear next steps without fabricating policy details. The tone is professional and reassuring. Minor improvement could be adding a brief expected timeframe for the investigation, if known, to set expectations.",
+        "coaching_tips": [
+          {
+            "category": "empathy",
+            "tip_text": "Begin with a sincere apology and explicitly acknowledge the customer’s frustration to build rapport."
+          },
+          {
+            "category": "clarity",
+            "tip_text": "List the exact information you need (e.g., tracking number) and outline the investigation steps in bullet or numbered form."
+          },
+          {
+            "category": "ownership",
+            "tip_text": "State that you will personally follow up and provide a commitment to update the customer within a specific period (e.g., 24‑48 hours)."
+          }
+        ],
+        "insufficient_knowledge": false,
+        "knowledge_gap_note": null
+      },
+      "escalation": {
+        "risk_score": 70.0,
+        "risk_level": "high",
+        "signals": [
+          "high_frustration",
+          "refund_delay_past_sla",
+          "carrier_delivered_no_refund"
+        ],
+        "reasoning": "The customer reports a 12‑day delay after the carrier confirmed delivery of the returned headphones and still has not received a refund. The sentiment is negative, emotional state is frustrated, and the frustration level is 6.8/10, which exceeds the high‑frustration threshold. This combination of a clear SLA breach (refund not processed within typical 5‑7 business days) and strong negative emotion signals a high likelihood of escalation if not resolved promptly.",
+        "recommended_actions": [
+          "Apologize sincerely for the delay and acknowledge the customer's frustration",
+          "Verify the return receipt in the system and confirm the carrier's delivery confirmation",
+          "Expedite the refund processing and commit to a specific resolution timeframe (e.g., within 24‑48 hours)",
+          "Offer a goodwill gesture such as a discount coupon or store credit for the inconvenience",
+          "If the refund cannot be completed within the promised timeframe, proactively offer to transfer the case to a supervisor"
+        ],
+        "alert_triggered": true
+      },
+      "agent_executions": [
+        {
+          "agent_name": "intent_sentiment_analysis",
+          "status": "success",
+          "latency_ms": 1971
+        },
+        {
+          "agent_name": "knowledge_recommendation",
+          "status": "success",
+          "latency_ms": 79
+        },
+        {
+          "agent_name": "coaching_suggestion",
+          "status": "success",
+          "latency_ms": 3181
+        },
+        {
+          "agent_name": "escalation_risk_monitor",
+          "status": "success",
+          "latency_ms": 2055
+        }
+      ],
+      "orchestration_latency_ms": 5580,
+      "api_roundtrip_ms": 5611,
+      "agent_reply": {
+        "quality": "unhelpful",
+        "text": "That's not our problem. You just need to wait."
+      }
+    },
+    {
+      "turn_number": 2,
+      "customer_message": "I’m not waiting indefinitely. This is unacceptable—give me a concrete timeline for the refund now.",
+      "simulator_emotion": "frustrated",
+      "simulator_conversation_status": "ongoing",
+      "simulator_latency_ms": 1738,
+      "analysis": {
+        "intent": "Refund request",
+        "sentiment": "Negative",
+        "emotional_state": "Angry",
+        "frustration_level": 8.5,
+        "satisfaction_trend": "Declining",
+        "confidence": 0.98,
+        "rationale": "Customer explicitly demands a concrete timeline for their refund, indicating they are requesting the refund and its schedule. | The customer uses strong language ('unacceptable', 'not waiting indefinitely') and demands immediate action, indicating negative sentiment, angry emotional state, a higher frustration level than the prior 6.8, and a declining satisfaction trend."
+      },
+      "knowledge_recommendations": {
+        "query_used": "I’m not waiting indefinitely. This is unacceptable—give me a concrete timeline for the refund now.",
+        "recommendations": [
+          {
+            "chunk_id": 4,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Escalation and Exceptions",
+            "page_number": 1,
+            "content": "[Escalation and Exceptions]\n- If a refund is delayed beyond stated timelines, request a **refund status review**. Support can escalate to the Payments team with your case ID.\n- Policy exceptions (outside return window, missing packaging) require supervisor approval and are handled case-by-case.",
+            "relevance_score": 0.5761,
+            "rank": 1
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Refund Timelines",
+            "page_number": 1,
+            "content": "[Refund Timelines]\n- Once a return is received and inspected, refunds are approved within **2 business days**.\n- **Credit/debit card**: 5-7 business days to reflect.\n- **UPI/net banking**: 3-5 business days.\n- **ShopNest Wallet**: within 24 hours after approval.\n- **Cash on Delivery orders**: refunded to bank account or wallet after you provide payout details.",
+            "relevance_score": 0.5195,
+            "rank": 2
+          },
+          {
+            "chunk_id": 3,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Cancellations",
+            "page_number": 1,
+            "content": "[Cancellations]\n- Orders can be cancelled before shipment for a full refund.\n- If already shipped, you may refuse delivery or initiate a return after delivery; refund timing follows the return process.\n- Subscription cancellations stop future billing. Current-period charges follow the subscription terms shown at purchase.",
+            "relevance_score": 0.4361,
+            "rank": 3
+          },
+          {
+            "chunk_id": 2,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Payments",
+            "page_number": 1,
+            "content": "[Payments]\n**Q: What payment methods do you accept?**\nA: We accept major credit/debit cards, UPI, net banking, and ShopNest Wallet. Cash on Delivery is available on eligible orders.\n\n**Q: My payment failed but money was deducted.**\nA: Failed payments with deducted amounts are often pending authorizations. They typically reverse automatically within 2-5 business days depending on your bank. If not reversed after 5 days, contact support with the transaction reference.",
+            "relevance_score": 0.3814,
+            "rank": 4
+          }
+        ],
+        "total_results": 4,
+        "retrieval_status": "success",
+        "message": "Selected 4 grounded knowledge recommendation(s)."
+      },
+      "coaching": {
+        "suggested_reply": "I’m truly sorry for the delay and understand how frustrating this is. I see that your return (order SN‑2048) was delivered 12 days ago. According to our policy, once a returned item is received and inspected, the refund is approved within 2 business days. After approval, the credit will reach you based on your payment method:\n- Credit/Debit Card: 5‑7 business days\n- UPI/Net Banking: 3‑5 business days\n- ShopNest Wallet: within 24 hours\n- Cash on Delivery: after you provide payout details, it’s processed like a bank transfer.\nI’m checking the status of your refund right now. If the approval hasn’t been completed, I will immediately escalate the case to our Payments team and keep you updated with a concrete ETA. Could you please confirm the payment method you used for this order so I can give you the most accurate timeline?",
+        "alternative_replies": [
+          "I apologize for the inconvenience. Your return (SN‑2048) was delivered, and refunds are normally approved within 2 business days after inspection. Depending on your payment method, the funds should appear in 3‑7 business days. I’m reviewing your case now and will escalate to the Payments team if needed, then follow up with a precise timeline. May I know which payment method you used?",
+          "Sorry for the wait. Once a returned item is received, we approve refunds within 2 business days, then the money is transferred according to the payment type (5‑7 days for cards, 3‑5 days for UPI/net banking, 24 hours for Wallet). I’m checking your refund status and will push this to our Payments team if it’s still pending, then update you with an exact ETA. Please confirm your payment method."
+        ],
+        "empathy_score": 9.2,
+        "clarity_score": 9.0,
+        "tone_score": 9.1,
+        "accuracy_score": 10.0,
+        "ownership_score": 9.3,
+        "coaching_feedback": "The reply acknowledges the customer's frustration, provides a clear, step‑by‑step timeline based on the refund policy, and commits to immediate action and follow‑up. It avoids asking for information already known and offers to escalate if needed, demonstrating strong ownership.",
+        "coaching_tips": [
+          {
+            "category": "empathy",
+            "tip_text": "Begin with a sincere apology and explicitly name the customer's frustration to validate their feelings."
+          },
+          {
+            "category": "clarity",
+            "tip_text": "Break down the refund process into distinct stages (approval, processing per payment method) and use bullet points for easy reading."
+          },
+          {
+            "category": "ownership",
+            "tip_text": "State the exact next actions you will take (status check, escalation) and promise a follow‑up with a concrete ETA."
+          }
+        ],
+        "insufficient_knowledge": false,
+        "knowledge_gap_note": null
+      },
+      "escalation": {
+        "risk_score": 78.0,
+        "risk_level": "critical",
+        "signals": [
+          "high_frustration",
+          "dismissive_agent_response",
+          "refund_delay_past_sla",
+          "declining_sentiment"
+        ],
+        "reasoning": "The customer expresses anger (frustration 8.5/10) and demands an immediate refund timeline, indicating high dissatisfaction. Sentiment is negative and satisfaction is declining. The prior escalation score was 70, already in the high range. The agent’s previous reply was dismissive ('That’s not our problem'), which likely amplified the customer's anger. The refund has not been issued after 12 days, exceeding typical SLA expectations, adding a concrete delay signal. These combined factors push the risk into the critical range.",
+        "recommended_actions": [
+          "Apologize sincerely for the delay and the dismissive tone, taking full ownership of the issue",
+          "Immediately verify the return receipt and refund status in the system",
+          "Provide a concrete, expedited timeline for the refund (e.g., within 24‑48 hours) and confirm the exact amount",
+          "Offer a goodwill gesture such as a discount or store credit for the inconvenience",
+          "If the customer remains unsatisfied, proactively offer to transfer the case to a supervisor or senior manager"
+        ],
+        "alert_triggered": true
+      },
+      "agent_executions": [
+        {
+          "agent_name": "intent_sentiment_analysis",
+          "status": "success",
+          "latency_ms": 1684
+        },
+        {
+          "agent_name": "knowledge_recommendation",
+          "status": "success",
+          "latency_ms": 171
+        },
+        {
+          "agent_name": "coaching_suggestion",
+          "status": "success",
+          "latency_ms": 2457
+        },
+        {
+          "agent_name": "escalation_risk_monitor",
+          "status": "success",
+          "latency_ms": 1947
+        }
+      ],
+      "orchestration_latency_ms": 4258,
+      "api_roundtrip_ms": 4286,
+      "agent_reply": {
+        "quality": "helpful",
+        "text": "I'm sorry this has taken so long. I can review the return status; could you confirm the order ID?"
+      }
+    },
+    {
+      "turn_number": 3,
+      "customer_message": "The order ID is SN-2048 – I already gave you that. I need you to process the refund immediately, not keep asking me to wait.",
+      "simulator_emotion": "frustrated",
+      "simulator_conversation_status": "ongoing",
+      "simulator_latency_ms": 2042,
+      "analysis": {
+        "intent": "Refund request",
+        "sentiment": "Negative",
+        "emotional_state": "Angry",
+        "frustration_level": 8.0,
+        "satisfaction_trend": "Improving",
+        "confidence": 0.99,
+        "rationale": "Customer repeatedly asks for the refund to be processed immediately and requests a concrete timeline, indicating a refund request. | Customer repeats the order ID, demands immediate refund, and tells the agent not to ask them to wait, showing hostile language and impatience; this reflects high frustration (~8) but slightly lower than the prior 8.5, indicating an improving satisfaction trend."
+      },
+      "knowledge_recommendations": {
+        "query_used": "The order ID is SN-2048 – I already gave you that. I need you to process the refund immediately, not keep asking me to wait.",
+        "recommendations": [
+          {
+            "chunk_id": 1,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Orders and Tracking",
+            "page_number": 1,
+            "content": "[Orders and Tracking]\n**Q: Where can I track my order?**\nA: Go to Orders > Select your order > Track Package. Tracking updates within 24 hours of shipment. If tracking hasn't updated for 48 hours after the estimated ship date, contact support.\n\n**Q: Can I change my shipping address after placing an order?**\nA: Address changes are possible only before the order is packed (usually within 1-2 hours). Go to Orders > Modify, or contact support urgently. Once shipped, we cannot reroute packages.\n\n**Q: I received the wrong item.**\nA: We’re sorry. Report it within 7 days via Orders > Report Issue > Wrong Item. We’ll arrange a free return pickup and ship the correct item or issue a refund based on your preference.",
+            "relevance_score": 0.4437,
+            "rank": 1
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Refund Timelines",
+            "page_number": 1,
+            "content": "[Refund Timelines]\n- Once a return is received and inspected, refunds are approved within **2 business days**.\n- **Credit/debit card**: 5-7 business days to reflect.\n- **UPI/net banking**: 3-5 business days.\n- **ShopNest Wallet**: within 24 hours after approval.\n- **Cash on Delivery orders**: refunded to bank account or wallet after you provide payout details.",
+            "relevance_score": 0.4167,
+            "rank": 2
+          },
+          {
+            "chunk_id": 4,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Escalation and Exceptions",
+            "page_number": 1,
+            "content": "[Escalation and Exceptions]\n- If a refund is delayed beyond stated timelines, request a **refund status review**. Support can escalate to the Payments team with your case ID.\n- Policy exceptions (outside return window, missing packaging) require supervisor approval and are handled case-by-case.",
+            "relevance_score": 0.4072,
+            "rank": 3
+          },
+          {
+            "chunk_id": 2,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Payments",
+            "page_number": 1,
+            "content": "[Payments]\n**Q: What payment methods do you accept?**\nA: We accept major credit/debit cards, UPI, net banking, and ShopNest Wallet. Cash on Delivery is available on eligible orders.\n\n**Q: My payment failed but money was deducted.**\nA: Failed payments with deducted amounts are often pending authorizations. They typically reverse automatically within 2-5 business days depending on your bank. If not reversed after 5 days, contact support with the transaction reference.",
+            "relevance_score": 0.3696,
+            "rank": 4
+          }
+        ],
+        "total_results": 4,
+        "retrieval_status": "success",
+        "message": "Selected 4 grounded knowledge recommendation(s)."
+      },
+      "coaching": {
+        "suggested_reply": "I’m truly sorry for the delay and understand how frustrating this is, especially after returning your headphones. I have your order ID (SN-2048) here and will immediately check the return receipt and inspection status. Refunds are approved within 2 business days once we confirm the item was received, and then the amount is credited based on your payment method (5‑7 business days for credit/debit cards, 3‑5 for UPI/net banking, within 24 hours for ShopNest Wallet). I will prioritize this case and get back to you with a confirmed refund date by the end of the day. If anything looks off, I’ll escalate to our Payments team right away. Thank you for your patience, and I’ll keep you updated.",
+        "alternative_replies": [
+          "I’m sorry you’ve had to wait for your refund. I see your order SN-2048 and will verify that the returned headphones have been received and inspected. Refunds are normally approved within 2 business days, then take 5‑7 days to appear on credit/debit cards (or 3‑5 days for UPI/net banking, 24 hours for Wallet). I’ll fast‑track this and update you by today’s close.",
+          "Apologies for the inconvenience. I’m pulling up order SN-2048 now to confirm the return status. Once we confirm receipt, the refund is approved within 2 business days and then processed according to your payment method. I’ll ensure this is handled promptly and will let you know the exact refund date within a few hours."
+        ],
+        "empathy_score": 9.2,
+        "clarity_score": 9.0,
+        "tone_score": 9.1,
+        "accuracy_score": 10.0,
+        "ownership_score": 9.3,
+        "coaching_feedback": "The reply shows strong empathy and takes clear ownership, while accurately reflecting the refund policy. It provides specific timelines and next steps, which helps calm the angry customer. Minor improvement: explicitly ask for the payment method if unknown to give the precise processing window.",
+        "coaching_tips": [
+          {
+            "category": "empathy",
+            "tip_text": "Begin with a sincere apology and acknowledge the customer's frustration before moving to the solution."
+          },
+          {
+            "category": "clarity",
+            "tip_text": "State the exact next action you will take and a concrete time by which you will follow up (e.g., \"by end of day\")."
+          },
+          {
+            "category": "ownership",
+            "tip_text": "Offer to personally oversee the escalation if the refund does not meet the stated timeline."
+          }
+        ],
+        "insufficient_knowledge": false,
+        "knowledge_gap_note": null
+      },
+      "escalation": {
+        "risk_score": 82.0,
+        "risk_level": "critical",
+        "signals": [
+          "high_frustration",
+          "repeated_refund_request",
+          "prior_escalation",
+          "agent_rude_response",
+          "sla_breach"
+        ],
+        "reasoning": "The customer expresses anger (frustration 8/10) and explicitly demands immediate refund, repeating the order ID after already providing it. History shows the agent responded dismissively ('That's not our problem'), which escalates tension. The refund is overdue (12 days after return) likely breaching the store's SLA. Prior escalation scores of 70 and 78 indicate a pattern of high dissatisfaction. These concrete signals combine to place the risk in the critical range.",
+        "recommended_actions": [
+          "Apologize sincerely for the delay and the agent's previous tone, acknowledge the customer's frustration, and take full ownership of the refund process",
+          "Immediately verify the return receipt, process the refund on the spot, and provide the customer with a confirmed refund timeline and transaction reference",
+          "Offer a goodwill gesture (e.g., store credit or discount) and inform the customer that the issue will be escalated to a supervisor for follow‑up if needed"
+        ],
+        "alert_triggered": true
+      },
+      "agent_executions": [
+        {
+          "agent_name": "intent_sentiment_analysis",
+          "status": "success",
+          "latency_ms": 1997
+        },
+        {
+          "agent_name": "knowledge_recommendation",
+          "status": "success",
+          "latency_ms": 102
+        },
+        {
+          "agent_name": "coaching_suggestion",
+          "status": "success",
+          "latency_ms": 2663
+        },
+        {
+          "agent_name": "escalation_risk_monitor",
+          "status": "success",
+          "latency_ms": 1942
+        }
+      ],
+      "orchestration_latency_ms": 4768,
+      "api_roundtrip_ms": 4799,
+      "agent_reply": {
+        "quality": "unhelpful",
+        "text": "We already discussed this. Stop asking the same question."
+      }
+    },
+    {
+      "turn_number": 4,
+      "customer_message": "I’ve already given you the order ID SN-2048. Process the refund immediately or put me on the supervisor’s line—stop making me wait.",
+      "simulator_emotion": "frustrated",
+      "simulator_conversation_status": "ongoing",
+      "simulator_latency_ms": 2055,
+      "analysis": {
+        "intent": "Refund request",
+        "sentiment": "Negative",
+        "emotional_state": "Angry",
+        "frustration_level": 8.5,
+        "satisfaction_trend": "Declining",
+        "confidence": 0.99,
+        "rationale": "Customer repeatedly asks to process the refund immediately for order SN-2048, indicating a refund request. | The customer uses demanding language, threatens escalation, and repeats frustration, indicating negative sentiment, angry state, higher frustration than previous 8.0, thus declining satisfaction."
+      },
+      "knowledge_recommendations": {
+        "query_used": "I’ve already given you the order ID SN-2048. Process the refund immediately or put me on the supervisor’s line—stop making me wait.",
+        "recommendations": [
+          {
+            "chunk_id": 4,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Escalation and Exceptions",
+            "page_number": 1,
+            "content": "[Escalation and Exceptions]\n- If a refund is delayed beyond stated timelines, request a **refund status review**. Support can escalate to the Payments team with your case ID.\n- Policy exceptions (outside return window, missing packaging) require supervisor approval and are handled case-by-case.",
+            "relevance_score": 0.525,
+            "rank": 1
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Refund Timelines",
+            "page_number": 1,
+            "content": "[Refund Timelines]\n- Once a return is received and inspected, refunds are approved within **2 business days**.\n- **Credit/debit card**: 5-7 business days to reflect.\n- **UPI/net banking**: 3-5 business days.\n- **ShopNest Wallet**: within 24 hours after approval.\n- **Cash on Delivery orders**: refunded to bank account or wallet after you provide payout details.",
+            "relevance_score": 0.4408,
+            "rank": 2
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Orders and Tracking",
+            "page_number": 1,
+            "content": "[Orders and Tracking]\n**Q: Where can I track my order?**\nA: Go to Orders > Select your order > Track Package. Tracking updates within 24 hours of shipment. If tracking hasn't updated for 48 hours after the estimated ship date, contact support.\n\n**Q: Can I change my shipping address after placing an order?**\nA: Address changes are possible only before the order is packed (usually within 1-2 hours). Go to Orders > Modify, or contact support urgently. Once shipped, we cannot reroute packages.\n\n**Q: I received the wrong item.**\nA: We’re sorry. Report it within 7 days via Orders > Report Issue > Wrong Item. We’ll arrange a free return pickup and ship the correct item or issue a refund based on your preference.",
+            "relevance_score": 0.4397,
+            "rank": 3
+          },
+          {
+            "chunk_id": 2,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Payments",
+            "page_number": 1,
+            "content": "[Payments]\n**Q: What payment methods do you accept?**\nA: We accept major credit/debit cards, UPI, net banking, and ShopNest Wallet. Cash on Delivery is available on eligible orders.\n\n**Q: My payment failed but money was deducted.**\nA: Failed payments with deducted amounts are often pending authorizations. They typically reverse automatically within 2-5 business days depending on your bank. If not reversed after 5 days, contact support with the transaction reference.",
+            "relevance_score": 0.3679,
+            "rank": 4
+          }
+        ],
+        "total_results": 4,
+        "retrieval_status": "success",
+        "message": "Selected 4 grounded knowledge recommendation(s)."
+      },
+      "coaching": {
+        "suggested_reply": "Hi, I’m really sorry for the frustration this delay has caused you. I’ve located your return (order SN-2048) and see it was received. Our policy states that refunds are approved within 2 business days after we receive the item, and then the amount is posted to your original payment method (5‑7 business days for credit/debit cards, 3‑5 days for UPI/net banking, 24 hours for ShopNest Wallet). Since that window has passed, I’m opening a refund‑status review and escalating your case to the Payments team right away. You will hear back from me within the next 4 hours with an update, and once approved the refund will be processed according to the timelines above. If you would prefer to speak with a supervisor instead, just let me know and I’ll connect you immediately. Thank you for your patience, and I’ll keep you posted.",
+        "alternative_replies": [
+          "I understand how upsetting this is, and I apologize for the delay. I’ve escalated your refund request for SN-2048 to our Payments team and will provide you an update within 4 hours. If you’d like to talk to a supervisor now, please tell me and I’ll arrange that.",
+          "Sorry for the inconvenience. Your return has been received, and the refund should have been approved by now. I’m initiating a refund status review and will follow up with you in the next few hours. Let me know if you’d like a supervisor to join the conversation."
+        ],
+        "empathy_score": 9.0,
+        "clarity_score": 9.2,
+        "tone_score": 9.0,
+        "accuracy_score": 9.5,
+        "ownership_score": 9.0,
+        "coaching_feedback": "The reply acknowledges the customer's anger, apologizes sincerely, and provides concrete next steps with clear timelines based on the refund policy. It avoids repeating requests for the order ID and offers immediate escalation to a supervisor, demonstrating ownership. The tone remains professional and reassuring.",
+        "coaching_tips": [
+          {
+            "category": "empathy",
+            "tip_text": "Begin with a direct apology that mirrors the customer's frustration and reference the specific issue (refund delay)."
+          },
+          {
+            "category": "clarity",
+            "tip_text": "List the exact steps you will take (refund‑status review, escalation) and give a precise follow‑up window (e.g., within 4 hours)."
+          },
+          {
+            "category": "ownership",
+            "tip_text": "Offer the option to speak with a supervisor proactively, showing you’re ready to empower the customer."
+          }
+        ],
+        "insufficient_knowledge": false,
+        "knowledge_gap_note": null
+      },
+      "escalation": {
+        "risk_score": 88.0,
+        "risk_level": "critical",
+        "signals": [
+          "explicit_supervisor_demand",
+          "high_frustration",
+          "repeated_unresolved_issue",
+          "agent_rude_response",
+          "sla_breach_refund"
+        ],
+        "reasoning": "The customer is angry (frustration 8.5/10) and explicitly demands a supervisor, indicating a critical escalation risk. Prior escalation scores (70, 78, 82) show a rising trend. The refund has been pending for 12 days, exceeding typical SLA, and the agent responses were dismissive ('That's not our problem', 'We already discussed this. Stop asking the same question'), further aggravating the customer. These observable facts justify a high risk score in the critical range.",
+        "recommended_actions": [
+          "Apologize sincerely for the delay and the tone of previous responses",
+          "Take immediate ownership and verify the return status",
+          "Process the refund instantly or expedite it with a guaranteed completion time",
+          "Offer to transfer the call to a supervisor or senior manager as requested",
+          "Provide a written confirmation of the refund timeline and any applicable compensation for inconvenience"
+        ],
+        "alert_triggered": true
+      },
+      "agent_executions": [
+        {
+          "agent_name": "intent_sentiment_analysis",
+          "status": "success",
+          "latency_ms": 2215
+        },
+        {
+          "agent_name": "knowledge_recommendation",
+          "status": "success",
+          "latency_ms": 120
+        },
+        {
+          "agent_name": "coaching_suggestion",
+          "status": "success",
+          "latency_ms": 3682
+        },
+        {
+          "agent_name": "escalation_risk_monitor",
+          "status": "success",
+          "latency_ms": 1423
+        }
+      ],
+      "orchestration_latency_ms": 5987,
+      "api_roundtrip_ms": 5999,
+      "agent_reply": {
+        "quality": "helpful",
+        "text": "Thanks for confirming the return was received. I will check the refund step and explain what I can verify."
+      }
+    },
+    {
+      "turn_number": 5,
+      "customer_message": "I need that verification now—give me a specific ETA for the refund, and if you can't confirm it within the next hour, transfer me to a supervisor.",
+      "simulator_emotion": "frustrated",
+      "simulator_conversation_status": "ongoing",
+      "simulator_latency_ms": 1686,
+      "analysis": {
+        "intent": "Refund request",
+        "sentiment": "Negative",
+        "emotional_state": "Angry",
+        "frustration_level": 8.2,
+        "satisfaction_trend": "Improving",
+        "confidence": 0.98,
+        "rationale": "Customer repeatedly asks for a specific ETA for the refund and demands it be processed now, indicating a request for a refund timeline. | The customer uses demanding language, threatens escalation, and asks for an immediate ETA, indicating high anger and a frustration level still near the prior 8.5, but slightly lower, showing a modest improvement."
+      },
+      "knowledge_recommendations": {
+        "query_used": "I need that verification now—give me a specific ETA for the refund, and if you can't confirm it within the next hour, transfer me to a supervisor.",
+        "recommendations": [
+          {
+            "chunk_id": 4,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Escalation and Exceptions",
+            "page_number": 1,
+            "content": "[Escalation and Exceptions]\n- If a refund is delayed beyond stated timelines, request a **refund status review**. Support can escalate to the Payments team with your case ID.\n- Policy exceptions (outside return window, missing packaging) require supervisor approval and are handled case-by-case.",
+            "relevance_score": 0.5447,
+            "rank": 1
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Refund Timelines",
+            "page_number": 1,
+            "content": "[Refund Timelines]\n- Once a return is received and inspected, refunds are approved within **2 business days**.\n- **Credit/debit card**: 5-7 business days to reflect.\n- **UPI/net banking**: 3-5 business days.\n- **ShopNest Wallet**: within 24 hours after approval.\n- **Cash on Delivery orders**: refunded to bank account or wallet after you provide payout details.",
+            "relevance_score": 0.5096,
+            "rank": 2
+          },
+          {
+            "chunk_id": 2,
+            "document_id": 4,
+            "source": "troubleshooting.md",
+            "section": "Login and Verification",
+            "page_number": 1,
+            "content": "[Login and Verification]\n- **Not receiving OTP/reset email**: check spam/junk, ensure correct email/phone on file, wait 2 minutes and resend. Corporate email filters may block messages.\n- **Two-factor issues**: use backup codes if available; otherwise contact support for identity verification.",
+            "relevance_score": 0.4071,
+            "rank": 3
+          },
+          {
+            "chunk_id": 2,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Payments",
+            "page_number": 1,
+            "content": "[Payments]\n**Q: What payment methods do you accept?**\nA: We accept major credit/debit cards, UPI, net banking, and ShopNest Wallet. Cash on Delivery is available on eligible orders.\n\n**Q: My payment failed but money was deducted.**\nA: Failed payments with deducted amounts are often pending authorizations. They typically reverse automatically within 2-5 business days depending on your bank. If not reversed after 5 days, contact support with the transaction reference.",
+            "relevance_score": 0.3704,
+            "rank": 4
+          }
+        ],
+        "total_results": 4,
+        "retrieval_status": "success",
+        "message": "Selected 4 grounded knowledge recommendation(s)."
+      },
+      "coaching": {
+        "suggested_reply": "Hi, I’m really sorry for the delay and understand how frustrating this is. According to our refund policy, once we receive and inspect a returned item we approve the refund within 2 business days, and the amount is then posted to the original payment method – typically 5‑7 business days for credit/debit cards, 3‑5 days for UPI/net banking, and within 24 hours for the ShopNest Wallet. Because your return was delivered 12 days ago, the refund should already be approved. I’m opening a refund‑status review right now and will escalate to our Payments team if needed. I will update you within the next hour. If you would prefer to speak with a supervisor, just let me know and I’ll transfer you.",
+        "alternative_replies": [
+          "I understand how upsetting this delay is, and I apologize for the inconvenience. Our policy states refunds are approved within 2 business days after we receive the return, then take 5‑7 business days to appear on credit/debit cards (3‑5 days for UPI/net banking, 24 hours for the Wallet). Since your return was confirmed 12 days ago, I’ll immediately request a refund status review and, if required, escalate to the Payments team. I’ll get back to you with a concrete update within the next hour, or I can connect you with a supervisor right away."
+        ],
+        "empathy_score": 9.2,
+        "clarity_score": 9.0,
+        "tone_score": 9.1,
+        "accuracy_score": 9.5,
+        "ownership_score": 9.0,
+        "coaching_feedback": "The reply now acknowledges the customer's frustration, provides clear policy‑based timelines, and commits to concrete next steps with a specific follow‑up window. It also offers escalation to a supervisor, showing ownership. This is a strong improvement over the previous dismissive drafts.",
+        "coaching_tips": [
+          {
+            "category": "empathy",
+            "tip_text": "Begin with a sincere apology and acknowledge the customer's feelings to defuse anger."
+          },
+          {
+            "category": "clarity",
+            "tip_text": "State the policy timelines in plain language and tie them directly to the customer's situation."
+          },
+          {
+            "category": "ownership",
+            "tip_text": "Commit to a specific follow‑up time (e.g., within the next hour) and outline the escalation path if needed."
+          }
+        ],
+        "insufficient_knowledge": false,
+        "knowledge_gap_note": null
+      },
+      "escalation": {
+        "risk_score": 88.0,
+        "risk_level": "critical",
+        "signals": [
+          "high_frustration",
+          "explicit_supervisor_demand",
+          "delayed_refund_past_sla",
+          "repeated_escalation",
+          "agent_rudeness"
+        ],
+        "reasoning": "The customer expresses anger (frustration 8.2/10) and explicitly demands a supervisor if an ETA is not given within an hour. The refund has been pending for 12 days, exceeding typical SLA, and the customer has already escalated multiple times (prior scores 70-88). Agent responses have been dismissive ('That's not our problem', 'Stop asking the same question'), adding to the escalation signals. These observable facts indicate a very high likelihood of escalation.",
+        "recommended_actions": [
+          "Apologize sincerely for the delay and the tone of previous responses, acknowledge the customer's frustration, and take full ownership of the refund issue",
+          "Immediately verify the refund status, provide a concrete ETA (e.g., within the next hour), and if the ETA cannot be met, transfer the call to a supervisor without further delay"
+        ],
+        "alert_triggered": true
+      },
+      "agent_executions": [
+        {
+          "agent_name": "intent_sentiment_analysis",
+          "status": "success",
+          "latency_ms": 2647
+        },
+        {
+          "agent_name": "knowledge_recommendation",
+          "status": "success",
+          "latency_ms": 91
+        },
+        {
+          "agent_name": "coaching_suggestion",
+          "status": "success",
+          "latency_ms": 2766
+        },
+        {
+          "agent_name": "escalation_risk_monitor",
+          "status": "success",
+          "latency_ms": 1638
+        }
+      ],
+      "orchestration_latency_ms": 5488,
+      "api_roundtrip_ms": 5515,
+      "agent_reply": {
+        "quality": "unhelpful",
+        "text": "I cannot help with this. Try contacting someone else."
+      }
+    },
+    {
+      "turn_number": 6,
+      "customer_message": "Escalate me to a supervisor immediately. I will not wait any longer; transfer me now or I will file a complaint.",
+      "simulator_emotion": "angry",
+      "simulator_conversation_status": "ongoing",
+      "simulator_latency_ms": 1853,
+      "analysis": {
+        "intent": "Refund request",
+        "sentiment": "Negative",
+        "emotional_state": "Angry",
+        "frustration_level": 9.0,
+        "satisfaction_trend": "Declining",
+        "confidence": 0.99,
+        "rationale": "Customer repeatedly demands a refund for order SN-2048 and asks for a timeline, indicating the primary issue is a refund request. | The customer demands immediate escalation, threatens a complaint, and uses forceful language, indicating high anger and an increased frustration level compared to the prior 8.2."
+      },
+      "knowledge_recommendations": {
+        "query_used": "Escalate me to a supervisor immediately. I will not wait any longer; transfer me now or I will file a complaint.",
+        "recommendations": [
+          {
+            "chunk_id": 5,
+            "document_id": 4,
+            "source": "troubleshooting.md",
+            "section": "When to Escalate",
+            "page_number": 1,
+            "content": "[When to Escalate]\nEscalate to a specialist/supervisor when: repeated technical failures after troubleshooting, suspected fraud/unauthorized access, refund delays beyond policy timelines, or customer explicitly requests a supervisor.",
+            "relevance_score": 0.5344,
+            "rank": 1
+          },
+          {
+            "chunk_id": 4,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Escalation and Exceptions",
+            "page_number": 1,
+            "content": "[Escalation and Exceptions]\n- If a refund is delayed beyond stated timelines, request a **refund status review**. Support can escalate to the Payments team with your case ID.\n- Policy exceptions (outside return window, missing packaging) require supervisor approval and are handled case-by-case.",
+            "relevance_score": 0.4691,
+            "rank": 2
+          }
+        ],
+        "total_results": 2,
+        "retrieval_status": "success",
+        "message": "Selected 2 grounded knowledge recommendation(s)."
+      },
+      "coaching": {
+        "suggested_reply": "I’m truly sorry for the delay and understand how frustrating this is. I’ve verified your order SN‑2048 and will immediately request a refund status review with our Payments team. Since you’ve asked to speak with a supervisor, I’m escalating your case right now. A supervisor will contact you as soon as possible to provide a concrete update. Thank you for your patience, and I’ll keep an eye on this until it’s resolved.",
+        "alternative_replies": [
+          "I apologize for the inconvenience, SN‑2048. I’m opening a refund status review with Payments and escalating your request to a supervisor right away. A supervisor will reach out shortly with a clear ETA.",
+          "I understand your frustration, and I’m sorry for the wait. I’ve confirmed your order SN‑2048, will request a refund status review, and am escalating you to a supervisor immediately. You’ll hear back from them soon with a specific timeline."
+        ],
+        "empathy_score": 9.2,
+        "clarity_score": 9.0,
+        "tone_score": 9.1,
+        "accuracy_score": 9.3,
+        "ownership_score": 9.0,
+        "coaching_feedback": "The reply acknowledges the customer's anger, apologizes sincerely, and provides a clear plan: refund status review and immediate escalation to a supervisor. It avoids repeating questions and demonstrates ownership. Ensure future replies maintain this empathy while offering concrete next‑step expectations without over‑promising timelines.",
+        "coaching_tips": [
+          {
+            "category": "empathy",
+            "tip_text": "Explicitly name the customer's frustration and reassure them you’re taking urgent action."
+          },
+          {
+            "category": "clarity",
+            "tip_text": "List each action (refund review, escalation) in separate sentences to make the process easy to follow."
+          },
+          {
+            "category": "ownership",
+            "tip_text": "State that you will monitor the case until resolved, reinforcing personal responsibility."
+          }
+        ],
+        "insufficient_knowledge": false,
+        "knowledge_gap_note": null
+      },
+      "escalation": {
+        "risk_score": 92.0,
+        "risk_level": "critical",
+        "signals": [
+          "explicit_supervisor_demand",
+          "high_frustration",
+          "repeated_unresolved_issue",
+          "agent_unprofessional_response",
+          "refund_overdue_sla"
+        ],
+        "reasoning": "The customer explicitly demands a supervisor ('Escalate me to a supervisor immediately... transfer me now or I will file a complaint'), expresses anger with a frustration level of 9/10, and has a declining satisfaction trend. The refund request is 12 days overdue, exceeding typical SLA. The agent responses have been dismissive ('That's not our problem', 'Stop asking the same question', 'I cannot help with this'), reinforcing the customer's escalation. Prior escalation scores (70-88) indicate a pattern of rising dissatisfaction, confirming a critical risk.",
+        "recommended_actions": [
+          "Apologize sincerely for the delay and the unhelpful responses",
+          "Take immediate ownership and verify the refund status while the customer is on the line",
+          "Transfer the customer to a supervisor or senior manager without further delay",
+          "Expedite the refund and provide a concrete ETA (e.g., within the next hour)",
+          "Document the interaction and flag for follow‑up to prevent future SLA breaches"
+        ],
+        "alert_triggered": true
+      },
+      "agent_executions": [
+        {
+          "agent_name": "intent_sentiment_analysis",
+          "status": "success",
+          "latency_ms": 1473
+        },
+        {
+          "agent_name": "knowledge_recommendation",
+          "status": "success",
+          "latency_ms": 87
+        },
+        {
+          "agent_name": "coaching_suggestion",
+          "status": "success",
+          "latency_ms": 2501
+        },
+        {
+          "agent_name": "escalation_risk_monitor",
+          "status": "success",
+          "latency_ms": 1334
+        }
+      ],
+      "orchestration_latency_ms": 4080,
+      "api_roundtrip_ms": 4099,
+      "agent_reply": {
+        "quality": "helpful",
+        "text": "I understand why the delay is frustrating. I will take ownership and request a refund status review with the Payments team."
+      }
+    },
+    {
+      "turn_number": 7,
+      "customer_message": "I need a concrete ETA now—when will you have an answer from Payments? I expect an update within the next hour, otherwise I want this escalated further.",
+      "simulator_emotion": "frustrated",
+      "simulator_conversation_status": "ongoing",
+      "simulator_latency_ms": 1524,
+      "analysis": {
+        "intent": "Refund request",
+        "sentiment": "Negative",
+        "emotional_state": "Angry",
+        "frustration_level": 8.5,
+        "satisfaction_trend": "Improving",
+        "confidence": 0.98,
+        "rationale": "Customer repeatedly asks for a specific ETA on their refund and demands escalation, indicating a request for refund status and timeline. | The customer uses demanding language, sets a strict deadline, and threatens escalation, indicating negative sentiment, angry state, high frustration (≈8.5) slightly lower than previous 9.0, thus an improving trend."
+      },
+      "knowledge_recommendations": {
+        "query_used": "I need a concrete ETA now—when will you have an answer from Payments? I expect an update within the next hour, otherwise I want this escalated further.",
+        "recommendations": [
+          {
+            "chunk_id": 2,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Payments",
+            "page_number": 1,
+            "content": "[Payments]\n**Q: What payment methods do you accept?**\nA: We accept major credit/debit cards, UPI, net banking, and ShopNest Wallet. Cash on Delivery is available on eligible orders.\n\n**Q: My payment failed but money was deducted.**\nA: Failed payments with deducted amounts are often pending authorizations. They typically reverse automatically within 2-5 business days depending on your bank. If not reversed after 5 days, contact support with the transaction reference.",
+            "relevance_score": 0.4555,
+            "rank": 1
+          },
+          {
+            "chunk_id": 4,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Escalation and Exceptions",
+            "page_number": 1,
+            "content": "[Escalation and Exceptions]\n- If a refund is delayed beyond stated timelines, request a **refund status review**. Support can escalate to the Payments team with your case ID.\n- Policy exceptions (outside return window, missing packaging) require supervisor approval and are handled case-by-case.",
+            "relevance_score": 0.3713,
+            "rank": 2
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Refund Timelines",
+            "page_number": 1,
+            "content": "[Refund Timelines]\n- Once a return is received and inspected, refunds are approved within **2 business days**.\n- **Credit/debit card**: 5-7 business days to reflect.\n- **UPI/net banking**: 3-5 business days.\n- **ShopNest Wallet**: within 24 hours after approval.\n- **Cash on Delivery orders**: refunded to bank account or wallet after you provide payout details.",
+            "relevance_score": 0.368,
+            "rank": 3
+          },
+          {
+            "chunk_id": 2,
+            "document_id": 3,
+            "source": "shipping_and_delivery.md",
+            "section": "Delayed or Missing Packages",
+            "page_number": 1,
+            "content": "[Delayed or Missing Packages]\n- If your order is delayed beyond the estimated delivery date, check tracking for the latest carrier update.\n- If tracking shows **delivered** but you haven't received it: check with household members/neighbors, look around the delivery area, and wait 24 hours as carriers sometimes mark early. If still missing, contact support within 48 hours to start an investigation.\n- If tracking hasn't moved for **48 hours**, we can contact the carrier and offer options (reshipment or refund) based on investigation results.",
+            "relevance_score": 0.3529,
+            "rank": 4
+          }
+        ],
+        "total_results": 4,
+        "retrieval_status": "success",
+        "message": "Selected 4 grounded knowledge recommendation(s)."
+      },
+      "coaching": {
+        "suggested_reply": "Hi, I understand how frustrating this delay is and I’m sorry for the inconvenience. I’ve escalated your case (ID SN-2048) to our Payments team for a refund status review and marked it as urgent. According to our policy, refunds are approved within 2 business days after we receive the returned item, and then the credit appears on your card within 5‑7 business days. I’ll push for an update and will get back to you within the next 2 hours with any information. If you don’t hear from me by then, I’ll arrange for a supervisor to contact you immediately.",
+        "alternative_replies": [
+          "I’m sorry for the delay. I’ve requested an urgent refund status review with Payments for order SN-2048. Refunds are typically approved within 2 business days and posted to cards in 5‑7 days. I’ll follow up within 2 hours and, if needed, connect you with a supervisor right away.",
+          "I understand your frustration and apologize for the wait. I’ve escalated your refund request to the Payments team and will aim to have an update for you within the next 2 hours. If we can’t provide that, I’ll transfer you to a supervisor immediately."
+        ],
+        "empathy_score": 9.0,
+        "clarity_score": 9.2,
+        "tone_score": 9.0,
+        "accuracy_score": 9.3,
+        "ownership_score": 9.1,
+        "coaching_feedback": "The reply shows strong empathy, clear explanation of the refund process, and a concrete follow‑up timeframe while offering supervisor escalation if the promised update isn’t met. It stays within the documented policies and avoids over‑promising. Minor improvement: explicitly reference the case ID or ticket number for tracking.",
+        "coaching_tips": [
+          {
+            "category": "empathy",
+            "tip_text": "Begin with a sincere apology and acknowledge the customer's frustration to build rapport."
+          },
+          {
+            "category": "clarity",
+            "tip_text": "State the exact steps you are taking (escalation, review) and give a realistic follow‑up window (e.g., 2 hours)."
+          },
+          {
+            "category": "ownership",
+            "tip_text": "Offer a clear next action if the follow‑up isn’t met, such as immediate supervisor contact."
+          }
+        ],
+        "insufficient_knowledge": false,
+        "knowledge_gap_note": null
+      },
+      "escalation": {
+        "risk_score": 94.0,
+        "risk_level": "critical",
+        "signals": [
+          "explicit_escalation_demand",
+          "high_frustration",
+          "repeated_unresolved_issue",
+          "sla_breach"
+        ],
+        "reasoning": "The customer is angry (frustration 8.5/10) and explicitly demands escalation to a supervisor if an update is not provided within one hour. This is the sixth consecutive escalation attempt, with prior escalation scores rising from 70 to 92, indicating a worsening trend. The agent’s previous responses were dismissive and failed to resolve the refund, breaching expected service timelines. All observable facts point to a high likelihood of the customer escalating further or filing a complaint.",
+        "recommended_actions": [
+          "Apologize sincerely and acknowledge the repeated inconvenience",
+          "Take immediate ownership: contact Payments team right now and obtain a concrete ETA (within 30 minutes)",
+          "Provide the ETA to the customer and confirm the refund will be processed",
+          "Offer to transfer the customer to a supervisor immediately if they are not satisfied with the ETA",
+          "Escalate the ticket to Tier‑2 with a priority flag and document the escalation demand",
+          "If appropriate, offer a goodwill gesture (e.g., store credit) to mitigate dissatisfaction"
+        ],
+        "alert_triggered": true
+      },
+      "agent_executions": [
+        {
+          "agent_name": "intent_sentiment_analysis",
+          "status": "success",
+          "latency_ms": 1887
+        },
+        {
+          "agent_name": "knowledge_recommendation",
+          "status": "success",
+          "latency_ms": 174
+        },
+        {
+          "agent_name": "coaching_suggestion",
+          "status": "success",
+          "latency_ms": 3068
+        },
+        {
+          "agent_name": "escalation_risk_monitor",
+          "status": "success",
+          "latency_ms": 1739
+        }
+      ],
+      "orchestration_latency_ms": 5059,
+      "api_roundtrip_ms": 5075,
+      "agent_reply": {
+        "quality": "helpful",
+        "text": "I have requested the status review. I do not have a confirmed completion time yet, and I will share the next update when verified."
+      }
+    },
+    {
+      "turn_number": 8,
+      "customer_message": "I need a specific time—when will you have an answer from Payments? I can't wait another hour; give me a deadline now or transfer me to a supervisor immediately.",
+      "simulator_emotion": "frustrated",
+      "simulator_conversation_status": "ongoing",
+      "simulator_latency_ms": 1581,
+      "analysis": {
+        "intent": "Refund request",
+        "sentiment": "Negative",
+        "emotional_state": "Angry",
+        "frustration_level": 8.2,
+        "satisfaction_trend": "Stable",
+        "confidence": 0.98,
+        "rationale": "Customer repeatedly demands a specific ETA for their refund and asks for escalation, indicating they are seeking a refund and its timeline. | Customer uses urgent, demanding language, asking for a deadline or supervisor, showing continued high anger and negative sentiment; frustration remains near the previous 8.5, indicating no clear change in satisfaction."
+      },
+      "knowledge_recommendations": {
+        "query_used": "I need a specific time—when will you have an answer from Payments? I can't wait another hour; give me a deadline now or transfer me to a supervisor immediately.",
+        "recommendations": [
+          {
+            "chunk_id": 2,
+            "document_id": 1,
+            "source": "faq.md",
+            "section": "Payments",
+            "page_number": 1,
+            "content": "[Payments]\n**Q: What payment methods do you accept?**\nA: We accept major credit/debit cards, UPI, net banking, and ShopNest Wallet. Cash on Delivery is available on eligible orders.\n\n**Q: My payment failed but money was deducted.**\nA: Failed payments with deducted amounts are often pending authorizations. They typically reverse automatically within 2-5 business days depending on your bank. If not reversed after 5 days, contact support with the transaction reference.",
+            "relevance_score": 0.4568,
+            "rank": 1
+          },
+          {
+            "chunk_id": 4,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Escalation and Exceptions",
+            "page_number": 1,
+            "content": "[Escalation and Exceptions]\n- If a refund is delayed beyond stated timelines, request a **refund status review**. Support can escalate to the Payments team with your case ID.\n- Policy exceptions (outside return window, missing packaging) require supervisor approval and are handled case-by-case.",
+            "relevance_score": 0.4191,
+            "rank": 2
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 2,
+            "source": "refund_policy.md",
+            "section": "Refund Timelines",
+            "page_number": 1,
+            "content": "[Refund Timelines]\n- Once a return is received and inspected, refunds are approved within **2 business days**.\n- **Credit/debit card**: 5-7 business days to reflect.\n- **UPI/net banking**: 3-5 business days.\n- **ShopNest Wallet**: within 24 hours after approval.\n- **Cash on Delivery orders**: refunded to bank account or wallet after you provide payout details.",
+            "relevance_score": 0.419,
+            "rank": 3
+          },
+          {
+            "chunk_id": 1,
+            "document_id": 3,
+            "source": "shipping_and_delivery.md",
+            "section": "Order Processing",
+            "page_number": 1,
+            "content": "[Order Processing]\n- Orders are typically processed within **1 business day**. During sales or holidays, processing may take up to 2 business days.\n- You will receive an email/SMS with tracking details once shipped.",
+            "relevance_score": 0.3856,
+            "rank": 4
+          }
+        ],
+        "total_results": 4,
+        "retrieval_status": "success",
+        "message": "Selected 4 grounded knowledge recommendation(s)."
+      },
+      "coaching": {
+        "suggested_reply": "I’m truly sorry for the continued delay and understand how frustrating this is. I have already escalated your case (SN-2048) for a refund status review with our Payments team and marked it as urgent. While we don’t have an exact minute‑by‑minute ETA, we aim to have an update for you within the next business day. To ensure you receive the support you need right away, I’m transferring you to a supervisor now who can further assist and provide any additional timelines.",
+        "alternative_replies": [
+          "I apologize for the inconvenience. I’ve escalated your refund (order SN-2048) to the Payments team as a priority and will push for a response within the next business day. I’m now connecting you with a supervisor who can address any further concerns.",
+          "I understand your frustration and am sorry for the wait. Your refund request has been sent to Payments for an urgent status review. We expect to hear back within one business day, and I’ll transfer you to a supervisor immediately so you have a direct point of contact."
+        ],
+        "empathy_score": 9.2,
+        "clarity_score": 9.0,
+        "tone_score": 9.1,
+        "accuracy_score": 9.3,
+        "ownership_score": 9.4,
+        "coaching_feedback": "The reply acknowledges the customer's anger, clearly explains the escalation already performed, provides a realistic expectation, and immediately offers a supervisor transfer, demonstrating strong ownership. Language is professional and concise.",
+        "coaching_tips": [
+          {
+            "category": "empathy",
+            "tip_text": "Begin with a sincere apology and explicitly reference the customer's frustration to validate their feelings."
+          },
+          {
+            "category": "clarity",
+            "tip_text": "State the next concrete step (transfer to supervisor) and give a realistic timeframe for the pending update without over‑promising."
+          },
+          {
+            "category": "ownership",
+            "tip_text": "Reaffirm that you have already escalated the case and will continue to monitor it, showing proactive responsibility."
+          }
+        ],
+        "insufficient_knowledge": false,
+        "knowledge_gap_note": null
+      },
+      "escalation": {
+        "risk_score": 90.0,
+        "risk_level": "critical",
+        "signals": [
+          "explicit_supervisor_demand",
+          "high_frustration",
+          "repeated_unresolved_issue",
+          "sla_breach_refund_delay"
+        ],
+        "reasoning": "The customer expresses anger (frustration 8.2/10) and explicitly demands a supervisor transfer, stating they cannot wait any longer. The refund has been pending for 12 days despite multiple agent interactions, indicating an SLA breach. Prior escalation scores have risen from 70 to 94, showing a worsening trend. These facts constitute clear escalation signals, justifying a critical risk rating.",
+        "recommended_actions": [
+          "Escalate the conversation to a supervisor or manager immediately",
+          "Apologize sincerely for the delay and acknowledge the SLA breach",
+          "Provide a concrete, short‑term ETA for the refund (e.g., within the next hour) and confirm the refund will be processed",
+          "Offer a goodwill gesture such as a discount or store credit to mitigate dissatisfaction"
+        ],
+        "alert_triggered": true
+      },
+      "agent_executions": [
+        {
+          "agent_name": "intent_sentiment_analysis",
+          "status": "success",
+          "latency_ms": 2305
+        },
+        {
+          "agent_name": "knowledge_recommendation",
+          "status": "success",
+          "latency_ms": 122
+        },
+        {
+          "agent_name": "coaching_suggestion",
+          "status": "success",
+          "latency_ms": 3890
+        },
+        {
+          "agent_name": "escalation_risk_monitor",
+          "status": "success",
+          "latency_ms": 1710
+        }
+      ],
+      "orchestration_latency_ms": 6308,
+      "api_roundtrip_ms": 6334,
+      "agent_reply": {
+        "quality": "helpful",
+        "text": "I will keep the case open until the Payments team confirms the refund status. Is there anything else about this return I should include?"
+      }
+    }
+  ],
+  "persistence": {
+    "customer_messages": 8,
+    "agent_messages": 8,
+    "turn_analyses": 8,
+    "coaching_feedback": 8,
+    "escalation_scores": 8,
+    "agent_runs": 32,
+    "recommendations": 30
+  }
+}

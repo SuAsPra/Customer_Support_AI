@@ -1,0 +1,247 @@
+{
+  "status": "complete",
+  "model": "openai/gpt-oss-120b",
+  "run_time_utc": "2026-12-12T15:46:15.875344+00:00",
+  "predictions": [
+    {
+      "id": "S001",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 1.0,
+      "satisfaction_trend": "Stable",
+      "rationale": "Customer thanks support, notes the login problem is fixed and appreciates the clear steps, showing positive sentiment and satisfaction with low frustration."
+    },
+    {
+      "id": "S002",
+      "sentiment": "Negative",
+      "emotional_state": "Frustrated",
+      "frustration_level": 5.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer reports a delivery issue, expressing dissatisfaction and frustration, indicating negative sentiment and a moderate frustration level; no prior history so trend is stable."
+    },
+    {
+      "id": "S003",
+      "sentiment": "Neutral",
+      "emotional_state": "Calm",
+      "frustration_level": 1.2,
+      "satisfaction_trend": "Stable",
+      "rationale": "Polite inquiry about shipment status; no negative language or urgency, indicating a calm, neutral tone with low frustration and no prior trend to compare."
+    },
+    {
+      "id": "S004",
+      "sentiment": "Negative",
+      "emotional_state": "Angry",
+      "frustration_level": 8.2,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer mentions three failed support attempts and labels the situation 'unacceptable', showing clear negative sentiment, anger, and a high frustration level; with no prior data, the trend is marked as Stable."
+    },
+    {
+      "id": "S005",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 0.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "Customer expresses gratitude and notes the product works perfectly, indicating a positive sentiment and satisfied state with minimal frustration; as an opening message, trend is considered stable."
+    },
+    {
+      "id": "S006",
+      "sentiment": "Neutral",
+      "emotional_state": "Confused",
+      "frustration_level": 3.2,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer expresses confusion about which button to press, using neutral wording without anger or positivity, indicating a mild frustration level (2.6‑5.0 range). As this is the opening message, the satisfaction trend is considered stable."
+    },
+    {
+      "id": "S007",
+      "sentiment": "Negative",
+      "emotional_state": "Frustrated",
+      "frustration_level": 4.0,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer reports an issue (tracking page unchanged) without positive language, indicating mild frustration; the tone is not angry but shows dissatisfaction, yielding a moderate frustration level and a stable trend as this is the first message."
+    },
+    {
+      "id": "S008",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 0.8,
+      "satisfaction_trend": "Stable",
+      "rationale": "Customer says the explanation makes sense and they are ready to try the steps, indicating positive sentiment, satisfaction, and low frustration; as an opening message the trend is stable."
+    },
+    {
+      "id": "S009",
+      "sentiment": "Negative",
+      "emotional_state": "Frustrated",
+      "frustration_level": 5.8,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer reports a double charge and demands a correction, indicating dissatisfaction and frustration without overt anger."
+    },
+    {
+      "id": "S010",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 0.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer expresses happiness about receiving the correct item early, indicating positive sentiment and satisfaction with a very low frustration level; as this is the first message, the trend is considered stable."
+    },
+    {
+      "id": "S011",
+      "sentiment": "Neutral",
+      "emotional_state": "Calm",
+      "frustration_level": 1.2,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer asks a straightforward, polite question about updating the delivery address, showing no negative language or urgency, indicating a calm, neutral tone with low frustration."
+    },
+    {
+      "id": "S012",
+      "sentiment": "Negative",
+      "emotional_state": "Disappointed",
+      "frustration_level": 6.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer explicitly says they are 'very disappointed' about the device failing, indicating negative sentiment, a disappointed emotional state, and a high frustration level; with no prior history the trend is marked as Stable."
+    },
+    {
+      "id": "S013",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 0.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "Customer says 'Perfect' and notes the reset link arrived, showing positive sentiment and clear satisfaction with a very low frustration level; with no prior history the trend is marked as Stable."
+    },
+    {
+      "id": "S014",
+      "sentiment": "Neutral",
+      "emotional_state": "Confused",
+      "frustration_level": 2.8,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer asks a clarifying question about a pending payment, showing mild uncertainty but no strong negative language."
+    },
+    {
+      "id": "S015",
+      "sentiment": "Negative",
+      "emotional_state": "Frustrated",
+      "frustration_level": 6.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer repeats having sent a receipt and questions the repeated request, showing annoyance and frustration; language is negative, indicating a moderate‑high frustration level; with no prior history the trend is marked as Stable."
+    },
+    {
+      "id": "S016",
+      "sentiment": "Neutral",
+      "emotional_state": "Calm",
+      "frustration_level": 1.0,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer makes a polite, neutral request without negative language, showing calmness and low frustration; as an opening message, the satisfaction trend is considered stable."
+    },
+    {
+      "id": "S017",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 1.0,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer expresses relief and thanks, indicating a positive tone and satisfaction with the issue resolved; frustration is minimal, and with no prior history the trend is considered stable."
+    },
+    {
+      "id": "S018",
+      "sentiment": "Negative",
+      "emotional_state": "Frustrated",
+      "frustration_level": 5.8,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer reports the app crashing, a clear complaint indicating negative sentiment and frustration; no prior history, so trend is stable."
+    },
+    {
+      "id": "S019",
+      "sentiment": "Negative",
+      "emotional_state": "Angry",
+      "frustration_level": 8.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer explicitly rejects further explanation and demands a supervisor immediately, using urgent language that signals strong negative sentiment and anger; a high frustration level is appropriate, and with no prior data the trend is marked as Stable."
+    },
+    {
+      "id": "S020",
+      "sentiment": "Neutral",
+      "emotional_state": "Calm",
+      "frustration_level": 1.0,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer asks a straightforward, polite question about delivery time, showing no negative language or urgency."
+    },
+    {
+      "id": "S021",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 0.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "Customer praises quick, helpful service and states all needs are met, indicating positive sentiment and satisfaction with very low frustration; as an opening message, trend is considered stable."
+    },
+    {
+      "id": "S022",
+      "sentiment": "Negative",
+      "emotional_state": "Frustrated",
+      "frustration_level": 6.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer reports damage and a missing part, indicating clear dissatisfaction and frustration without prior context, leading to a negative sentiment and moderate‑high frustration level; trend is stable as this is the first message."
+    },
+    {
+      "id": "S023",
+      "sentiment": "Neutral",
+      "emotional_state": "Confused",
+      "frustration_level": 3.2,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer states confusion over contradictory shipping status, showing neutral sentiment and a mild level of frustration (around 3). With no prior history, the satisfaction trend is considered stable."
+    },
+    {
+      "id": "S024",
+      "sentiment": "Negative",
+      "emotional_state": "Angry",
+      "frustration_level": 8.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer explicitly says they are furious about a broken promise, indicating negative sentiment, an angry emotional state, and a high frustration level; with no prior data the trend is marked Stable."
+    },
+    {
+      "id": "S025",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 0.3,
+      "satisfaction_trend": "Stable",
+      "rationale": "Customer thanks the agent and agrees to wait, showing polite, calm appreciation with no negative language."
+    },
+    {
+      "id": "S026",
+      "sentiment": "Neutral",
+      "emotional_state": "Calm",
+      "frustration_level": 0.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer asks a straightforward question about payment options without negative language, indicating a neutral sentiment, calm state, low frustration, and no prior trend."
+    },
+    {
+      "id": "S027",
+      "sentiment": "Positive",
+      "emotional_state": "Satisfied",
+      "frustration_level": 0.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "Customer expresses happiness with the replacement, using positive language and no signs of frustration, indicating a low frustration level and stable satisfaction as this is the first message."
+    },
+    {
+      "id": "S028",
+      "sentiment": "Negative",
+      "emotional_state": "Confused",
+      "frustration_level": 3.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer reports difficulty locating the cancel option, indicating a problem without anger; language is neutral‑negative, showing mild confusion/frustration, leading to a moderate frustration score and no prior trend."
+    },
+    {
+      "id": "S029",
+      "sentiment": "Negative",
+      "emotional_state": "Frustrated",
+      "frustration_level": 6.8,
+      "satisfaction_trend": "Declining",
+      "rationale": "The customer repeats the issue for the third time, expresses dissatisfaction and urges the agent to listen, indicating negative sentiment, frustration, and a declining satisfaction trend."
+    },
+    {
+      "id": "S030",
+      "sentiment": "Neutral",
+      "emotional_state": "Confused",
+      "frustration_level": 1.5,
+      "satisfaction_trend": "Stable",
+      "rationale": "The customer politely asks a clarifying question about the return label, showing no negative language and a calm tone, indicating slight confusion but low frustration; with no prior history, the trend is considered stable."
+    }
+  ]
+}

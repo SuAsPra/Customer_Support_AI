@@ -1,0 +1,15 @@
+INPUT CONTEXT:
+- Product Context: {product_context}
+- Latest Customer Message: {customer_message}
+- Draft Agent Reply (if any): {draft_agent_reply}
+
+INTENT & SENTIMENT ANALYSIS:
+{intent_sentiment_summary}
+
+RETRIEVED KNOWLEDGE BASE EVIDENCE:
+{retrieved_knowledge}
+
+CONVERSATION HISTORY:
+{conversation_history}
+
+Generate the grounded suggested reply, communication scores (1-10), and coaching tips as valid JSON.

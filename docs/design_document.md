@@ -538,3 +538,29 @@ erDiagram
 - Implemented now: design artifacts, session configuration module, KB ingestion (upload/extract/chunk/embed/index), retrieval API, sample KB, retrieval test set, README.
 - Scaffolded for later milestones: data models for turn outputs/reports, agent interfaces/orchestrator placeholders, API routes for messages/reports (can be extended).
 - No confidential/real customer data used; sample domain is fictional e-commerce (ShopNest).
+
+## 10. Current Milestone 2 Implementation and Acceptance Evidence
+
+This section records the implementation after Milestone 2. It supersedes the historical note above that describes agent and message components as placeholders.
+
+### Runtime architecture
+
+- `CustomerSimulatorAgent` creates one customer message at a time from session scenario, persona, emotional progression, and persisted conversation history.
+- For each customer message, `TurnOrchestrator` runs Intent & Sentiment Analysis and Knowledge Recommendation concurrently. It then runs Coaching and Escalation Risk concurrently after Stage A completes.
+- Pydantic v2 schemas constrain model outputs. Successful customer turns persist the message, turn analysis, source-linked recommendations when available, coaching feedback/tips, escalation score, and four `AgentRun` records in one transaction. Failures roll back the turn.
+- Prompts are stored as ten UTF-8 text files in `app/services/llm/prompts/`, with one system and one user prompt per LLM template. `PromptManager` loads these files and applies the existing Python format placeholders.
+
+### Acceptance evaluation artifacts
+
+| Evidence | Artifact | Result or status |
+|---|---|---|
+| Eight-customer-turn live Groq conversation, scripted helpful and unhelpful replies, per-turn intent/sentiment/recommendations, and agent/total timing | `docs/evaluation/eight_turn_conversation.md` and `.json` | Completed with isolated SQLite and ChromaDB; eight analyses and 32 orchestration agent runs persisted. This is one fictional demonstration, not a human-rated study. |
+| Knowledge Recommendation benchmark | `data/evaluation/recommendation_acceptance_questions.json`; `docs/evaluation/recommendation_evaluation_report.md` | 41 questions: 31 specific, five vague, five unanswerable. Overall expected-outcome accuracy 38/41; the three no-evidence false positives are listed in the report. |
+| Human-reviewed sentiment evaluation | `data/evaluation/sentiment_dataset.json`, `data/evaluation/sentiment_model_predictions.json`, and `docs/evaluation/sentiment_evaluation_report.md` | All 30 labels were reviewed and validated by Shashank Sekhar Jena on 2026-12-13. Saved predictions match all IDs. Accuracy is 0.9000 and macro F1 is 0.9025; the report contains per-class metrics, confusion matrix, and three errors. |
+| Full regression suite | `docs/milestone2_test_report.md` | 98 tests passed, including seven new evaluation/prompt regression tests. |
+
+### Open acceptance gates
+
+- Sentiment evaluation is complete for the 30-item synthetic dataset; the small set does not establish production performance.
+- User confirms that the team walkthrough has been completed. Attendance details, date, and specific explanations were not supplied and are not recorded.
+- Evaluation scores apply only to the bundled sample KB and the one fictional conversation. They do not establish general model quality.
